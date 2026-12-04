@@ -1,165 +1,176 @@
 # AGENTS.md — Volatille
 
-Este arquivo define o contexto operacional para agentes de IA trabalhando neste repositório. Deve ser lido antes de propor mudanças, abrir PRs, ajustar código ou sugerir decisões de arquitetura.
+Contexto para agentes de IA neste repositório. Leia antes de propor ou alterar código.
+O `README.md` ainda descreve o projeto anterior: em caso de conflito, vale este arquivo.
 
-Este projeto é a entrega do desafio **"Minha Loja no Ar"** (Bootcamp AI/R · Trilha Commerce). O critério de avaliação não é apenas código funcionando — é a capacidade da pessoa responsável de **explicar e defender cada decisão técnica** em vídeo e em uma call individual. Por isso, este documento prioriza soluções simples e explicáveis sobre soluções "espertas" e opacas, e registra o *porquê* das decisões não-óbvias, não só o *o quê*.
+## 1. O desafio
 
-## 1. Visão do projeto
+**Desafio 1 — Commerce serverless na AWS** (Bootcamp, individual): publicar a loja
+headless na AWS com serviços serverless, back-end orientado a eventos e
+infraestrutura em AWS CDK.
 
-Volatille é uma loja de difusores de ambiente, com o lema "Aromas que acolhem". A marca é inspirada em um negócio real de fabricação artesanal de difusores. A proposta visual e de conteúdo é transmitir acolhimento e bem-estar através de aromas, com identidade própria — nome, paleta, produtos e textos não reutilizam nenhum exemplo de aula.
+Entregáveis obrigatórios:
 
-A implementação usa **Vite + React + TypeScript** e segue o conceito de **headless commerce em miniatura**: o catálogo é carregado em runtime a partir de `public/products.json` via `fetch`, sem nenhum produto hardcoded em componente, HTML ou lógica de renderização.
+1. Link do repositório no GitHub
+2. URL pública da loja
+3. Diagrama de arquitetura (componentes e como se comunicam)
+4. README para entender, executar e implantar o projeto
 
-## 2. Requisitos obrigatórios (não negociáveis)
+Prazo: **04/12/2026, 23h59**. Prefira sempre a solução mais simples e explicável.
 
-Estes itens são avaliados diretamente e não podem ser quebrados por nenhuma refatoração:
+Prioridade se faltar tempo: CDK, eventos, URL, diagrama e README. Ajustes visuais e
+deploy automático podem esperar.
 
-- Catálogo em `public/products.json`, carregado via `fetch` em runtime, com no mínimo 6 produtos.
-- Proibido hardcodar produto em componente React, HTML ou lógica de renderização.
-- Busca ou filtro por categoria funcionando de fato na interface.
-- Site funcionando como build estático (`vite build`), pronto para hospedagem em S3/CloudFront ou GitHub Pages.
-- Layout responsivo, testado em mobile.
-- Identidade visual e produtos exclusivos da Volatille.
-- Página `/como-fiz` com o vídeo de explicação embutido.
+## 2. O projeto
 
-Se qualquer sugestão de implementação conflitar com um desses pontos, a ação correta é **interromper e avisar antes de aplicar a mudança** — não assumir que a pessoa vai revisar depois.
+Volatille é uma loja de difusores de ambiente ("Aromas que acolhem"), feita em
+Vite + React + TypeScript. Rotas: `/` (vitrine) e `/como-fiz`.
 
-## 3. Arquitetura atual
+Não pode quebrar:
 
-- **Vite + React + TypeScript**, sem backend próprio — tudo client-side, consumindo o catálogo estático.
-- **Roteamento via `react-router-dom`** (`BrowserRouter`, `Routes`, `Route`, `NavLink`, `useLocation`, `useNavigate`), com `basename` vindo de `import.meta.env.BASE_URL` para funcionar tanto na raiz (AWS) quanto em subpasta (`/volatille/` no GitHub Pages).
-  - Rotas ativas: `/` (vitrine) e `/como-fiz`. Qualquer rota não mapeada redireciona para `/` via `<Navigate to="/" replace />`.
-  - `ScrollToTop`: componente sem UI (retorna `null`) que rola a página para o topo a cada troca de rota, ou até uma âncora específica quando a URL tem hash (ex: `/#catalogo`), usando um pequeno `setTimeout` para garantir que o DOM de destino já esteja montado.
-- **Catálogo dinâmico** via hook `useProducts()`, consumindo `products.json`.
-- **Carrinho fictício** via hook `useCart()` (sem pagamento real), com UI em `CartFab` (botão flutuante) e `CartModal` (resumo). É um diferencial do desafio, não requisito mínimo — não deve justificar a introdução de um backend real.
-- Página inicial: `Hero` + `Catalog` + `CartFab` + `CartModal`.
-- **Sem Docker.** O app é 100% estático após o build; não há runtime em produção, então container não agrega nada aqui.
-- **Dark mode fora de escopo.** Não propor nem implementar.
+- `public/products.json` é a fonte de verdade do catálogo (8 produtos).
+- Nenhum produto hardcoded em componente, HTML ou Lambda.
+- Busca e filtros da vitrine continuam funcionando.
+- Layout responsivo. Sem dark mode.
+- Identidade visual atual da marca.
 
-## 4. Vídeo de apresentação por ambiente
+## 3. Estado atual
 
-A página `/como-fiz` precisa exibir o vídeo de explicação (5–8 min) de forma diferente em cada ambiente de hospedagem, controlado por variáveis de ambiente lidas em tempo de build pelo Vite:
+Atualize esta seção ao fim de cada etapa.
 
-| Arquivo | `VITE_VIDEO_MODE` | Comportamento |
-|---|---|---|
-| `.env` (dev local) | `local` | Player HTML5, esperando arquivo em `public/video/` |
-| `.env.production` (AWS) | `local` | Player HTML5, arquivo servido diretamente do S3 (bônus de vídeo auto-hospedado) |
-| `.env.gh-pages` (GitHub Pages) | `youtube` | `iframe` do YouTube não listado, via `VITE_YOUTUBE_VIDEO_ID` |
+- [x] AWS CLI, perfil e CDK bootstrap em `sa-east-1`
+- [x] Remoção do GitHub Pages e do workflow antigo de deploy
+- [x] Projeto CDK em `infra/`
+- [x] Site em S3 + CloudFront publicado e testado pela URL
+- [ ] Serviço product
+- [ ] Serviço basket
+- [ ] Checkout orientado a eventos e serviço ordering
+- [ ] Deploy automático
+- [ ] Diagrama, página `/como-fiz` e README
 
-Regras importantes:
+## 4. Arquitetura alvo
 
-- **O arquivo `.mp4` nunca deve ser commitado.** `public/video/*` está no `.gitignore` de propósito: o GitHub bloqueia arquivos acima de 100 MB, e mesmo abaixo disso não vale a pena — um vídeo de tela com código legível dificilmente comprime o suficiente para caber com folga, e o `dist/` do GitHub Pages tem teto de 1 GB. O arquivo de vídeo deve ser enviado **manualmente** para o bucket S3 (fora do fluxo do Git), nunca pelo CI/CD.
-- Enquanto `VITE_YOUTUBE_VIDEO_ID` estiver vazio ou igual a `PENDENTE` (placeholder inicial, antes do vídeo existir), o componente `ComoFiz` deve mostrar um estado de "vídeo em breve" (fundo com a imagem do hero + selo), nunca tentar renderizar um `iframe` quebrado.
-- Fluxo correto de publicação: gravar → publicar no YouTube como não listado → copiar o ID real → atualizar `.env.gh-pages` → commit/push → conferir que o vídeo toca em ambas as URLs antes de considerar a entrega pronta.
+Navegador → CloudFront → S3 (site) ou HTTP API (`/api/*`) → Lambda → DynamoDB.
 
-## 5. Estrutura do repositório
+- Uma stack da aplicação, com um construct por serviço.
+- Uma stack separada só para o acesso do GitHub (OIDC).
+- Cada serviço tem sua HTTP API e sua tabela DynamoDB sob demanda.
+- Um serviço não lê a tabela de outro.
+- Mesmo domínio para site e API (sem CORS).
+
+### product
+
+- `GET /api/products` e `GET /api/products/{id}`. Sem escrita pela API.
+- Carga inicial da tabela a partir de `public/products.json`, feita pelo CDK.
+  Mudança no catálogo exige novo deploy.
+- Uma Lambda de consulta de preços, invocada pelo basket.
+- No front, `useProducts` passa a chamar `/api/products`, mantendo o mesmo formato
+  de `src/types/Product.ts` e a validação em runtime.
+
+### basket
+
+- `GET`, `PUT` e `DELETE /api/basket/{id}`; `POST /api/basket/{id}/checkout`.
+- `id` é um UUID gerado no navegador e guardado no `localStorage`.
+- Guarda somente `productId` e `quantity`, com TTL de 30 dias.
+- Valida produto existente e quantidade inteira positiva.
+- No front, `useCart` carrega e salva a sacola pela API. Não salvar a sacola vazia
+  por cima antes de o carregamento terminar.
+
+### Checkout (evento)
+
+1. basket lê a sacola e recusa se estiver vazia.
+2. basket consulta os preços no product. Nunca confiar em preço vindo do navegador.
+3. basket gera o `orderId` e publica `CheckoutRequested` em um barramento próprio do
+   EventBridge.
+4. Confere `FailedEntryCount` na resposta. Se falhar, mantém a sacola e retorna erro.
+5. Só então esvazia a sacola e responde `202` com o `orderId`.
+
+Evento: `source: "volatille.basket"`, `detail-type: "CheckoutRequested"`, `detail`
+baseado em `OrderPayload` (`src/types/Order.ts`), sem o campo `status`.
+
+### ordering
+
+- Regra do EventBridge → fila SQS com DLQ → Lambda consumidora.
+- Grava com escrita condicional por `orderId`, para não duplicar pedido.
+- `GET /api/orders/{id}`: `404` enquanto o pedido não foi processado.
+- `CartModal` bloqueia clique duplo, mostra "processando" e consulta o pedido até
+  confirmar, com limite de tentativas.
+
+### CloudFront
+
+- Bucket privado com OAC.
+- Comportamentos `/api/products*`, `/api/basket*` e `/api/orders*`, sem cache,
+  aceitando os métodos necessários e sem repassar o header `Host`.
+- CloudFront Function que reescreve rotas para `index.html`, **somente** no
+  comportamento do site. Não usar custom error responses 403/404, pois mascarariam
+  erros da API.
+
+## 5. Infraestrutura e custo
+
+- Tudo criado por CDK, nada manual no console.
+- Região `sa-east-1`. Perfil local da AWS: `formacao`.
+- Lambdas em TypeScript, Node.js 22, ARM64, pouca memória, empacotadas com
+  `esbuild` (sem Docker).
+- Logs com retenção de 7 dias.
+- Permissões mínimas por Lambda (`grant*` do CDK).
+- Tabelas e buckets com `RemovalPolicy.DESTROY`, para o `cdk destroy` limpar tudo.
+- Sem VPC, NAT Gateway ou concorrência provisionada.
+
+## 6. Estrutura
 
 ```text
-/
-├── public/
-│   ├── products.json
-│   ├── video/                  # .mp4 local — nunca commitado (.gitignore)
-│   └── images/
-│       ├── products/
-│       └── diagrams/           # SVGs de arquitetura (bônus BFF)
-├── src/
-│   ├── components/
-│   ├── hooks/
-│   ├── types/
-│   ├── utils/
-│   ├── App.tsx
-│   ├── main.tsx
-│   └── index.css
-├── .github/workflows/          # CI/CD: deploy-aws.yml, deploy-gh-pages.yml
-├── index.html
-├── package.json
-├── vite.config.ts
-├── tsconfig*.json
-├── eslint.config.js
-├── .env / .env.production / .env.gh-pages
-├── .gitignore
-├── AGENTS.md
-└── README.md
+public/            products.json e imagens
+src/               front-end (components, hooks, types, utils)
+infra/bin/         entrada do CDK
+infra/lib/         stacks e constructs
+infra/lambda/      código das Lambdas, uma pasta por serviço
 ```
 
-Diretrizes de organização:
+## 7. Vídeo e página `/como-fiz`
 
-- `public/products.json` é a fonte de verdade do catálogo.
-- Componentes em PascalCase, um componente por arquivo, CSS do componente ao lado (`ProductCard.tsx` + `ProductCard.css`); estilo global em `src/index.css`.
-- Hooks customizados com prefixo `use`, camelCase (`useProducts.ts`, `useCart.ts`).
-- Tipos e interfaces agrupados em `src/types/`.
-- Sem subpastas por feature — o projeto é pequeno, priorizar clareza sobre estrutura elaborada.
+- O vídeo é o do YouTube: `VITE_VIDEO_MODE=youtube` e `VITE_YOUTUBE_VIDEO_ID` em
+  `.env.production`.
+- Nunca commitar arquivos `.mp4`.
+- A página deve mostrar o Desafio 1 em cima (com o diagrama novo) e o conteúdo do
+  bootcamp e o vídeo embaixo.
 
-## 6. Deploy e CI/CD
+## 8. Desenvolvimento local e validação
 
-Dois ambientes publicados em paralelo, com propósitos diferentes: **AWS** é onde a arquitetura é montada e controlada manualmente (o que o desafio pede para explicar em detalhe), **GitHub Pages** é o plano B gerenciado, sem infraestrutura própria para configurar.
+- O proxy do Vite encaminha `/api` para a URL do CloudFront.
+- Na raiz: `npm run dev`, `npm run lint`, `npm run build`.
+- Em `infra/`: `npx cdk synth`, `npx cdk diff --profile formacao`.
+- Deploy: `npm run build` na raiz e depois `npx cdk deploy --profile formacao` em
+  `infra/` (o site é enviado a partir de `../dist`).
 
-### AWS (S3 + CloudFront) — `.github/workflows/deploy-aws.yml`
+Uma tarefa só está concluída com `lint`, `build` e `synth` sem erros.
 
-- Autenticação via OIDC (`aws-actions/configure-aws-credentials`, `role-to-assume`) — sem access keys estáticas em secrets.
-- `npm run build` gera `dist/`.
-- `aws s3 sync dist/ s3://volatille-loja --delete --exclude "video/*"` — o `--exclude "video/*"` é **obrigatório**: como o vídeo nunca está no `dist/` gerado pelo CI (não está versionado no Git), o `--delete` apagaria o vídeo enviado manualmente ao bucket se essa exclusão não estivesse presente.
-- Invalidação do CloudFront (`aws cloudfront create-invalidation --paths "/*"`) após o sync, para não servir cache antigo.
-- **Configuração manual necessária no CloudFront** (fora do CI/CD, feita uma vez no console): *Custom error responses* para os códigos **403** e **404**, redirecionando para `/index.html` com **HTTP 200**. Sem isso, dar refresh em qualquer rota que não seja `/` (ex: `/como-fiz`) resulta em erro — o S3 não tem o conceito de rotas client-side, e por segurança costuma devolver 403 (não 404) para objetos inexistentes.
+## 9. Deploy automático (etapa 5)
 
-### GitHub Pages — `.github/workflows/deploy-gh-pages.yml`
+- GitHub Actions em push na `main` e por `workflow_dispatch`: build e `cdk deploy`.
+- Autenticação por OIDC, com role restrita a este repositório e à `main`. Sem access
+  keys. Se o provedor OIDC do GitHub já existir na conta, reaproveitar.
+- Publicar somente na conta AWS da empresa.
 
-- `npm run build:gh-pages` (usa `.env.gh-pages`, com `base` configurado para a subpasta do repositório).
-- Publicação via `peaceiris/actions-gh-pages`, branch `gh-pages`.
-- Como o SPA usa roteamento client-side, o GitHub Pages precisa do par de scripts `index.html` ↔ `404.html` que reescreve a rota via query string (técnica "spa-github-pages"), já que aqui não existe equivalente à configuração de error pages do CloudFront.
+## 10. README (etapa 6)
 
-## 7. Segurança e arquivos ignorados
+Visão geral, URL pública, arquitetura com o diagrama (imagem dentro do repositório),
+fluxo do evento, como rodar localmente, `cdk deploy` e `cdk destroy`.
+Não reaproveitar URLs ou instruções do projeto anterior sem conferir.
 
-`.gitignore` cobre, além dos padrões de build/editor:
+## 11. Código
 
-- `.env`, `.env.local`, `.env.*.local` — configuração pessoal/local não deve forçar o mesmo valor para todo mundo que clonar o repositório. Os arquivos `.env.production` e `.env.gh-pages` **são** versionados de propósito: representam configuração pública e intencional de cada ambiente de deploy (não contêm segredo algum, apenas `VITE_VIDEO_MODE` e `VITE_YOUTUBE_VIDEO_ID`).
-- `public/video/*` — ver seção 4.
+- Textos da interface em português; identificadores em inglês.
+- Componentes funcionais e hooks, um componente por arquivo, CSS ao lado.
+- Sem gerenciador de estado externo.
+- Dependências novas só com necessidade real.
+- Comentários curtos explicando o porquê.
 
-Não há credenciais de AWS no repositório em nenhum momento: a autenticação do CI/CD é via OIDC (role assumido, sem chaves de acesso).
+## 12. Regras para o agente
 
-## 8. Convenções de código
-
-- Conteúdo em português (nomes de produtos, aromas, textos de UI, mensagens ao usuário) — é a voz da marca, não muda.
-- Identificadores de código em inglês (`Product`, `filterByCategory`, `ProductCard.tsx`, `useCart`).
-- TypeScript com tipagem explícita para o modelo de produto e estruturas de dados.
-- Componentes funcionais + hooks. Sem gerenciador de estado externo (Redux, Zustand) — o escopo não justifica.
-- Comentários curtos explicando *por quê*, não *o quê* — o código já mostra o que faz.
-- Nenhuma dependência nova sem necessidade real comprovada; avaliar sempre se o que já está no projeto resolve antes de instalar algo.
-- Evitar "soluções espertas" que obscureçam a lógica — o valor do projeto está na explicabilidade, não na sofisticação.
-
-## 9. Comandos e validação
-
-- `npm run dev` — ambiente local (usa `.env`, modo `local`).
-- `npm run build` — build de produção para AWS (usa `.env.production`).
-- `npm run build:gh-pages` — build específico para GitHub Pages (usa `.env.gh-pages`, modo `youtube`).
-- `npm run preview` — serve o `dist/` localmente, para simular o ambiente hospedado (útil para testar o `fetch` do `products.json` como em produção). Ao testar o build do GitHub Pages, é necessário considerar o `base` da subpasta — acessar a URL com o prefixo correto ou rodar o preview com `--base` equivalente, senão a página carrega em branco por 404 nos assets.
-- `npm run lint` — ESLint.
-
-**Regra de ouro:** qualquer mudança relevante deve ser validada com `npm run build` **e** `npm run lint` antes de considerar a tarefa concluída — um `dev` funcionando não garante que o build de produção também funciona.
-
-## 10. Regras de contribuição para agentes de IA
-
-- Antes de gerar código extenso, confirmar o plano se a tarefa for ambígua.
-- Priorizar sempre, nesta ordem: (1) requisitos obrigatórios da seção 2 funcionando ponta a ponta, (2) os dois deploys funcionando, (3) diferenciais (carrinho, CI/CD, diagramas).
-- Não abrir escopo para backend real, autenticação, banco de dados, Docker ou dark mode sem que a pessoa peça explicitamente.
-- Preservar a lógica de catálogo headless e o comportamento de build estático em qualquer refatoração.
-- Ao mexer no componente de vídeo (`ComoFiz`) ou nos workflows de deploy, revisar a seção 4 e 6 deste arquivo antes — são pontos com armadilhas já mapeadas (vídeo apagado pelo `--delete`, iframe quebrado com ID pendente, 404 em reload).
-- Se uma decisão registrada aqui não bater mais com o estado real do código, avisar e sugerir atualizar este documento — não seguir a informação desatualizada.
-
-## 11. Commits
-
-Quem faz os commits é a pessoa dona do projeto — o agente não deve rodar `git commit` nem `git push` sozinho.
-
-Ao sugerir mensagens de commit, usar **Conventional Commits**:
-- `feat:` nova funcionalidade
-- `fix:` correção de bug
-- `style:` mudança visual/CSS sem alterar lógica
-- `refactor:` reorganização sem mudar comportamento
-- `docs:` documentação (README, AGENTS.md)
-- `chore:` configuração, dependências
-
-Preferir commits pequenos e atômicos — ajuda a explicar a evolução do projeto no vídeo (pergunta 1: "como o código está organizado").
-
-## 12. Objetivo final
-
-O critério de avaliação deste desafio não mede quem escreve o melhor código — mede quem entende e explica o que colocou no ar. Qualquer agente trabalhando neste repositório deve otimizar para simplicidade, coerência e explicabilidade, mantendo o foco na entrega e nos requisitos da seção 2, sem introduzir complexidade que a pessoa dona do projeto não conseguiria defender em uma call técnica de 10 minutos.
+- Trabalhar na branch `desafio-1`, **uma etapa por vez**.
+- Antes de uma mudança grande, apresentar o plano e esperar aprovação.
+- **Não executar** `git commit`, `git push`, `cdk deploy` ou `cdk destroy`.
+- Nunca gravar chaves, tokens ou Account ID no repositório.
+- Ao terminar, explicar o que mudou e por quê, em linguagem simples.
+- Sugerir mensagem de commit em Conventional Commits.
+- Se este arquivo divergir do código, avisar antes de seguir.
