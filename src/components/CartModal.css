@@ -520,6 +520,17 @@
   outline-offset: 2px;
 }
 
+.cart-modal__primary-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.cart-modal__error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #9b2c2c;
+}
+
 @keyframes modalFadeIn {
   from {
     opacity: 0;

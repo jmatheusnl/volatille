@@ -1,9 +1,44 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { UseCartResult } from '../hooks/useCart'
 import type { OrderPayload } from '../types/Order'
 import { formatPrice } from '../utils/formatPrice'
 import { scrollToSection } from '../utils/scrollToSection'
 import './CartModal.css'
+
+const MAX_ORDER_POLL_ATTEMPTS = 15
+const ORDER_POLL_INTERVAL_MS = 1000
+
+function sleep(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DOMException('Aborted', 'AbortError'))
+      return
+    }
+    const timer = window.setTimeout(() => {
+      signal.removeEventListener('abort', onAbort)
+      resolve()
+    }, ms)
+    const onAbort = () => {
+      window.clearTimeout(timer)
+      reject(new DOMException('Aborted', 'AbortError'))
+    }
+    signal.addEventListener('abort', onAbort, { once: true })
+  })
+}
+
+function isOrderPayload(value: unknown): value is OrderPayload {
+  if (typeof value !== 'object' || value === null) return false
+  const order = value as Record<string, unknown>
+  return (
+    typeof order.orderId === 'string' &&
+    typeof order.createdAt === 'string' &&
+    typeof order.currency === 'string' &&
+    Array.isArray(order.items) &&
+    typeof order.totalItems === 'number' &&
+    typeof order.totalAmount === 'number' &&
+    order.status === 'confirmed'
+  )
+}
 
 type CartModalProps = {
   isOpen: boolean
@@ -16,11 +51,21 @@ export function CartModal({ isOpen, onClose, cart }: CartModalProps) {
   const [isOrderConfirmed, setIsOrderConfirmed] = useState(false)
   // Armazena os dados do pedido recém-criado para exibição do resumo e do payload JSON
   const [lastOrder, setLastOrder] = useState<OrderPayload | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [checkoutError, setCheckoutError] = useState<string | null>(null)
+  const checkoutControllerRef = useRef<AbortController | null>(null)
 
   const handleClose = useCallback(() => {
+    checkoutControllerRef.current?.abort()
+    setIsSubmitting(false)
     setIsOrderConfirmed(false)
+    setCheckoutError(null)
     onClose()
   }, [onClose])
+
+  useEffect(() => {
+    return () => checkoutControllerRef.current?.abort()
+  }, [])
 
   // Fecha o modal e faz a rolagem suave até a seção de catálogo
   const handleNavigateToCatalog = () => {
@@ -50,41 +95,73 @@ export function CartModal({ isOpen, onClose, cart }: CartModalProps) {
 
   if (!isOpen) return null
 
-  // Finalização de compra fictícia com construção e emissão de payload estruturado
-  const handleCheckout = () => {
-    if (cart.items.length === 0) return
+  const handleCheckout = async () => {
+    if (cart.items.length === 0 || isSubmitting) return
 
-    // 1. Constrói o payload estruturado com todos os dados do pedido
-    const orderPayload: OrderPayload = {
-      orderId: `VOL-${Math.floor(100000 + Math.random() * 900000)}`,
-      createdAt: new Date().toISOString(),
-      currency: 'BRL',
-      items: cart.items.map((item) => ({
-        productId: item.product.id,
-        scent: item.product.scent,
-        size: item.product.size,
-        unitPrice: item.product.price,
-        quantity: item.quantity,
-        subtotal: item.product.price * item.quantity,
-      })),
-      totalItems: cart.totalItems,
-      totalAmount: cart.totalPrice,
-      status: 'confirmed',
+    checkoutControllerRef.current?.abort()
+    const controller = new AbortController()
+    checkoutControllerRef.current = controller
+
+    setIsSubmitting(true)
+    setCheckoutError(null)
+
+    try {
+      await cart.waitForSave()
+
+      const checkoutResponse = await fetch(`/api/basket/${cart.basketId}/checkout`, {
+        method: 'POST',
+        signal: controller.signal,
+      })
+
+      if (!checkoutResponse.ok) {
+        throw new Error(`HTTP ${checkoutResponse.status}`)
+      }
+
+      const checkoutData = (await checkoutResponse.json()) as { orderId?: unknown }
+      if (typeof checkoutData.orderId !== 'string' || checkoutData.orderId.length === 0) {
+        throw new Error('Resposta de checkout inválida')
+      }
+
+      const { orderId } = checkoutData
+      cart.resetLocalCart()
+
+      for (let attempt = 0; attempt < MAX_ORDER_POLL_ATTEMPTS; attempt += 1) {
+        const orderResponse = await fetch(`/api/orders/${orderId}`, {
+          signal: controller.signal,
+        })
+
+        if (orderResponse.status === 404) {
+          if (attempt < MAX_ORDER_POLL_ATTEMPTS - 1) {
+            await sleep(ORDER_POLL_INTERVAL_MS, controller.signal)
+          }
+          continue
+        }
+
+        if (!orderResponse.ok) {
+          throw new Error(`HTTP ${orderResponse.status}`)
+        }
+
+        const orderData: unknown = await orderResponse.json()
+        if (!isOrderPayload(orderData)) {
+          throw new Error('Pedido em formato inesperado')
+        }
+
+        setLastOrder(orderData)
+        setIsOrderConfirmed(true)
+        return
+      }
+
+      setCheckoutError(
+        `Pedido ${orderId} recebido e em processamento. Tente consultar novamente em instantes.`,
+      )
+    } catch (error: unknown) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        return
+      }
+      setCheckoutError('Não foi possível finalizar a compra. Tente novamente.')
+    } finally {
+      setIsSubmitting(false)
     }
-
-    // 2. Simula o envio de requisição HTTP POST para uma API / backend de checkout
-    console.groupCollapsed(
-      '%c📦 [Volatille Checkout] POST /api/orders (Simulação de Pedido)',
-      'color: #1d3557; background: #d2ac47; font-weight: bold; padding: 4px 8px; border-radius: 4px;'
-    )
-    console.log('Payload enviado para o servidor:', orderPayload)
-    console.log('Status retornado: 201 Created (Pedido recebido com sucesso)')
-    console.groupEnd()
-
-    // 3. Atualiza estado e limpa a sacola
-    setLastOrder(orderPayload)
-    setIsOrderConfirmed(true)
-    cart.clearCart()
   }
 
   return (
@@ -170,11 +247,11 @@ export function CartModal({ isOpen, onClose, cart }: CartModalProps) {
                     <polyline points="16 18 22 12 16 6" />
                     <polyline points="8 6 2 12 8 18" />
                   </svg>
-                  <span>Ver payload JSON (Simulação POST)</span>
+                  <span>Ver payload JSON do pedido</span>
                 </summary>
                 <div className="cart-modal__payload-body">
                   <p className="cart-modal__payload-desc">
-                    Payload estruturado gerado pelo checkout (também registrado no console via <code>POST /api/orders</code>):
+                    Payload confirmado retornado por <code>GET /api/orders/{lastOrder.orderId}</code>:
                   </p>
                   <pre className="cart-modal__payload-code">
                     <code>{JSON.stringify(lastOrder, null, 2)}</code>
@@ -194,12 +271,27 @@ export function CartModal({ isOpen, onClose, cart }: CartModalProps) {
                 Continuar comprando
               </button>
             </div>
+          ) : isSubmitting ? (
+            <div className="cart-modal__empty">
+              <p className="catalog__status">Processando seu pedido...</p>
+              <p className="cart-modal__empty-lead">
+                Aguarde um instante enquanto confirmamos os detalhes da sua compra.
+              </p>
+            </div>
           ) : cart.isEmpty ? (
             <div className="cart-modal__empty">
-              <p className="catalog__status">Sua sacola está vazia.</p>
-              <p className="cart-modal__empty-lead">
-                Explore nossos aromas e adicione difusores para transformar sua casa.
-              </p>
+              {checkoutError ? (
+                <p className="cart-modal__error" role="alert">
+                  {checkoutError}
+                </p>
+              ) : (
+                <>
+                  <p className="catalog__status">Sua sacola está vazia.</p>
+                  <p className="cart-modal__empty-lead">
+                    Explore nossos aromas e adicione difusores para transformar sua casa.
+                  </p>
+                </>
+              )}
               <button
                 type="button"
                 className="cart-modal__primary-btn"
@@ -318,12 +410,19 @@ export function CartModal({ isOpen, onClose, cart }: CartModalProps) {
                   </span>
                 </div>
 
+                {checkoutError && (
+                  <p className="cart-modal__error" role="alert">
+                    {checkoutError}
+                  </p>
+                )}
+
                 <button
                   type="button"
                   className="cart-modal__primary-btn"
                   onClick={handleCheckout}
+                  disabled={isSubmitting}
                 >
-                  Finalizar compra
+                  {isSubmitting ? 'Processando...' : 'Finalizar compra'}
                 </button>
               </footer>
             </div>

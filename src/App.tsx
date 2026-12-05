@@ -13,7 +13,7 @@ import { useProducts } from './hooks/useProducts'
 
 function StoreFront() {
   const { products, status } = useProducts()
-  const cart = useCart()
+  const cart = useCart(products)
   const [isCartOpen, setIsCartOpen] = useState(false)
 
   return (

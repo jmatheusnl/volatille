@@ -43,8 +43,8 @@ Atualize esta seção ao fim de cada etapa.
 - [x] Projeto CDK em `infra/`
 - [x] Site em S3 + CloudFront publicado e testado pela URL
 - [x] Serviço product
-- [ ] Serviço basket
-- [ ] Checkout orientado a eventos e serviço ordering
+- [x] Serviço basket
+- [x] Checkout orientado a eventos e serviço ordering
 - [ ] Deploy automático
 - [ ] Diagrama, página `/como-fiz` e README
 
