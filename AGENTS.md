@@ -42,7 +42,7 @@ Atualize esta seção ao fim de cada etapa.
 - [x] Remoção do GitHub Pages e do workflow antigo de deploy
 - [x] Projeto CDK em `infra/`
 - [x] Site em S3 + CloudFront publicado e testado pela URL
-- [ ] Serviço product
+- [x] Serviço product
 - [ ] Serviço basket
 - [ ] Checkout orientado a eventos e serviço ordering
 - [ ] Deploy automático

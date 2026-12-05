@@ -38,11 +38,8 @@ export function useProducts(): UseProductsResult {
   useEffect(() => {
     const controller = new AbortController()
 
-    // Fetch em runtime (não import) para o catálogo continuar
-    // funcionando depois do build estático, como JSON servido à parte.
-    const catalogUrl = `${import.meta.env.BASE_URL}products.json`
-
-    fetch(catalogUrl, { signal: controller.signal })
+    // Mesmo caminho no CloudFront e no Vite (proxy de /api).
+    fetch('/api/products', { signal: controller.signal })
       .then(async (response) => {
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`)
