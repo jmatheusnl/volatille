@@ -1,7 +1,7 @@
 # AGENTS.md — Volatille
 
 Contexto para agentes de IA neste repositório. Leia antes de propor ou alterar código.
-O `README.md` ainda descreve o projeto anterior: em caso de conflito, vale este arquivo.
+Em caso de divergência entre arquivos, confira o código em `src/` e `infra/` e avise.
 
 ## 1. O desafio
 
@@ -28,7 +28,7 @@ Vite + React + TypeScript. Rotas: `/` (vitrine) e `/como-fiz`.
 
 Não pode quebrar:
 
-- `public/products.json` é a fonte de verdade do catálogo (8 produtos).
+- `public/products.json` é a fonte de verdade do catálogo (até 25 produtos).
 - Nenhum produto hardcoded em componente, HTML ou Lambda.
 - Busca e filtros da vitrine continuam funcionando.
 - Layout responsivo. Sem dark mode.
@@ -45,8 +45,8 @@ Atualize esta seção ao fim de cada etapa.
 - [x] Serviço product
 - [x] Serviço basket
 - [x] Checkout orientado a eventos e serviço ordering
-- [ ] Deploy automático
-- [ ] Diagrama, página `/como-fiz` e README
+- [x] Deploy automático
+- [x] Diagrama, página `/como-fiz` e README
 
 ## 4. Arquitetura alvo
 

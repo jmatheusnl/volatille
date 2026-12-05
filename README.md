@@ -52,9 +52,10 @@ Lambdas de serviço por 7 dias, sem VPC, NAT Gateway ou concorrência provisiona
 public/           products.json (fonte do catálogo) e imagens
 src/              front-end React + TypeScript
 infra/bin/        entrada do CDK
-infra/lib/        stack e um construct por serviço
+infra/lib/        stacks (InfraStack, GithubOidcStack) e constructs por serviço
 infra/lambda/     código das Lambdas por serviço
 docs/             diagrama de arquitetura
+.github/          workflow de deploy automático (GitHub Actions + OIDC)
 ```
 
 ## Rodando localmente
@@ -83,11 +84,27 @@ npm run build
 cd infra
 npm install
 npx cdk bootstrap --profile SEU_PERFIL   # só na primeira vez na conta/região
-npx cdk deploy --profile SEU_PERFIL
+npx cdk deploy InfraStack --profile SEU_PERFIL
 ```
 
 A região é `sa-east-1` (`infra/bin/infra.ts`). Ao final, o CDK mostra a URL em
 `InfraStack.SiteUrl`.
+
+### Deploy automático (GitHub Actions + OIDC)
+
+O workflow em `.github/workflows/deploy.yml` executa o build do front-end e
+`npx cdk deploy InfraStack` automaticamente a cada `push` na `main` (ou via
+`workflow_dispatch`), autenticando na AWS via OIDC sem chaves estáticas.
+
+Para configurar na primeira vez, publique a stack de OIDC da sua máquina:
+
+```bash
+cd infra
+npx cdk deploy GithubOidcStack --profile SEU_PERFIL
+```
+
+Cadastre o output `DeployRoleArn` no secret `AWS_DEPLOY_ROLE_ARN` do repositório
+no GitHub (e opcionalmente `AWS_ACCOUNT_ID` para validar a conta de destino).
 
 ## Catálogo
 
@@ -112,7 +129,6 @@ do bootstrap do CDK e alguns grupos de logs auxiliares podem permanecer.
 - As HTTP APIs também respondem pelo endereço próprio, fora do CloudFront.
 - Publicar o evento e esvaziar a sacola não é uma operação atômica: se a limpeza
   falhar, uma nova tentativa pode gerar outro pedido.
-- A implantação é manual.
 
 ## Autor
 
