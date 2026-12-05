@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-    deploy:
+  deploy:
     runs-on: ubuntu-latest
     env:
       AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
