@@ -163,7 +163,7 @@ export class ProductService extends Construct {
   }
 }
 
-function loadCatalog(): CatalogProduct[] {
+export function loadCatalog(): CatalogProduct[] {
   const catalogPath = join(__dirname, '..', '..', 'public', 'products.json');
   const data: unknown = JSON.parse(readFileSync(catalogPath, 'utf8'));
 
