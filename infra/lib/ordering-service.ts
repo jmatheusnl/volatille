@@ -11,6 +11,7 @@ import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import { Construct } from 'constructs';
+import { applyHttpApiThrottling } from './http-api-throttle';
 
 type OrderingServiceProps = {
   eventBus: events.IEventBus;
@@ -69,6 +70,7 @@ export class OrderingService extends Construct {
     );
 
     const httpApi = new apigwv2.HttpApi(this, 'HttpApi');
+    applyHttpApiThrottling(httpApi, 20, 40);
     const integration = new HttpLambdaIntegration('HttpIntegration', httpFn, {
       scopePermissionToRoute: false,
     });

@@ -8,6 +8,7 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import { Construct } from 'constructs';
+import { applyHttpApiThrottling } from './http-api-throttle';
 
 type BasketServiceProps = {
   priceLookup: lambda.IFunction;
@@ -53,6 +54,7 @@ export class BasketService extends Construct {
     httpFn.addEnvironment('ORIGIN_VERIFY_SECRET', props.originVerifySecret.unsafeUnwrap());
 
     const httpApi = new apigwv2.HttpApi(this, 'HttpApi');
+    applyHttpApiThrottling(httpApi, 20, 40);
     const integration = new HttpLambdaIntegration('HttpIntegration', httpFn, {
       scopePermissionToRoute: false,
     });

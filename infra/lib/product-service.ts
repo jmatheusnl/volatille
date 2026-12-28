@@ -10,6 +10,7 @@ import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as cr from 'aws-cdk-lib/custom-resources';
 import { Construct } from 'constructs';
+import { applyHttpApiThrottling } from './http-api-throttle';
 
 type CatalogProduct = {
   id: string;
@@ -52,6 +53,7 @@ export class ProductService extends Construct {
     this.priceLookup = priceFn;
 
     const httpApi = new apigwv2.HttpApi(this, 'HttpApi');
+    applyHttpApiThrottling(httpApi, 50, 100);
     const integration = new HttpLambdaIntegration('HttpIntegration', httpFn, {
       scopePermissionToRoute: false,
     });

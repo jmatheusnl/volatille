@@ -171,4 +171,26 @@ describe('InfraStack', () => {
       }),
     });
   });
+
+  test('configura throttling no stage padrão das três HTTP APIs', () => {
+    template.hasResourceProperties('AWS::ApiGatewayV2::Stage', {
+      StageName: '$default',
+      DefaultRouteSettings: {
+        ThrottlingRateLimit: 50,
+        ThrottlingBurstLimit: 100,
+      },
+    });
+
+    const writeApiStages = template.findResources('AWS::ApiGatewayV2::Stage', {
+      Properties: {
+        StageName: '$default',
+        DefaultRouteSettings: {
+          ThrottlingRateLimit: 20,
+          ThrottlingBurstLimit: 40,
+        },
+      },
+    });
+
+    expect(Object.keys(writeApiStages)).toHaveLength(2);
+  });
 });
