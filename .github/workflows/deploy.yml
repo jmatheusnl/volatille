@@ -42,6 +42,10 @@ jobs:
         working-directory: infra
         run: npm ci
 
+      - name: Run infra tests
+        working-directory: infra
+        run: npm test
+
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
