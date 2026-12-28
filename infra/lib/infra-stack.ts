@@ -8,7 +8,7 @@ import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import { Construct } from 'constructs';
 import { BasketService } from './basket-service';
 import { OrderingService } from './ordering-service';
-import { ProductService } from './product-service';
+import { loadCatalog, ProductService } from './product-service';
 
 export class InfraStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
@@ -44,13 +44,34 @@ export class InfraStack extends cdk.Stack {
       originVerifySecret: originVerifySecret.secretValue,
     });
 
-    // Faz /como-fiz abrir o index.html ao atualizar a página
+    const productIds = loadCatalog().map((item) => item.id);
+
+    // Serve HTML estático de /produto/:id e faz fallback das rotas SPA para /index.html
     const spaRewrite = new cloudfront.Function(this, 'SpaRewrite', {
       runtime: cloudfront.FunctionRuntime.JS_2_0,
       code: cloudfront.FunctionCode.fromInline(`
+        const PRODUCT_IDS = ${JSON.stringify(Object.fromEntries(productIds.map((id) => [id, 1])))};
+
         function handler(event) {
           var request = event.request;
-          if (!request.uri.includes('.')) request.uri = '/index.html';
+          var uri = request.uri;
+
+          if (uri.indexOf('.') !== -1) {
+            return request;
+          }
+
+          if (uri.indexOf('/produto/') === 0) {
+            var slug = uri.slice('/produto/'.length);
+            if (slug.endsWith('/')) {
+              slug = slug.slice(0, -1);
+            }
+            if (slug && PRODUCT_IDS[slug] === 1) {
+              request.uri = '/produto/' + slug + '/index.html';
+              return request;
+            }
+          }
+
+          request.uri = '/index.html';
           return request;
         }
       `),
