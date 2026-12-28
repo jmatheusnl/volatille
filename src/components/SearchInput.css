@@ -1,7 +1,11 @@
 .search-input {
-  display: block;
   width: min(100%, 26rem);
   margin: 0 auto 2.25rem;
+}
+
+.search-input__field {
+  display: block;
+  width: 100%;
 }
 
 .search-input input {
@@ -23,6 +27,14 @@
   outline: none;
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(210, 172, 71, 0.18);
+}
+
+.search-input__status {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--muted);
 }
 
 .search-input input::-webkit-search-cancel-button {
