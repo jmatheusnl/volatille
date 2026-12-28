@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { Product } from '../types/Product'
 import { formatPrice } from '../utils/formatPrice'
 import './ProductCard.css'
@@ -11,20 +12,31 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
   const imageSrc = product.image.startsWith('/')
     ? `${import.meta.env.BASE_URL}${product.image.slice(1)}`
     : product.image
+  const productPath = `/produto/${product.id}`
 
   return (
     <article className="product-card">
-      <div className="product-card__photo">
-        <img
-          src={imageSrc}
-          alt={`Difusor ${product.scent} ${product.size}`}
-          width={1842}
-          height={2304}
-        />
-      </div>
+      <Link
+        to={productPath}
+        className="product-card__photo-link"
+        aria-label={`Ver detalhes de ${product.scent} ${product.size}`}
+      >
+        <div className="product-card__photo">
+          <img
+            src={imageSrc}
+            alt={`Difusor ${product.scent} ${product.size}`}
+            width={1842}
+            height={2304}
+          />
+        </div>
+      </Link>
       <div className="product-card__body">
         <p className="product-card__size">{product.size}</p>
-        <h3 className="product-card__scent">{product.scent}</h3>
+        <h3 className="product-card__scent">
+          <Link to={productPath} className="product-card__title-link">
+            {product.scent}
+          </Link>
+        </h3>
         <p className="product-card__description">{product.description}</p>
         <ul className="product-card__tags">
           {product.categories.map((category) => (
