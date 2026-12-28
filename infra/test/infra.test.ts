@@ -123,4 +123,52 @@ describe('InfraStack', () => {
 
     expect(Object.keys(httpLambdasWithSecret)).toHaveLength(3);
   });
+
+  test('configura política de cabeçalhos de segurança no CloudFront com CSP para YouTube e Google Fonts', () => {
+    template.hasResourceProperties('AWS::CloudFront::ResponseHeadersPolicy', {
+      ResponseHeadersPolicyConfig: Match.objectLike({
+        SecurityHeadersConfig: Match.objectLike({
+          ContentSecurityPolicy: Match.objectLike({
+            ContentSecurityPolicy: Match.stringLikeRegexp(
+              'https://fonts\\.googleapis\\.com.*https://fonts\\.gstatic\\.com.*https://www\\.youtube\\.com',
+            ),
+            Override: true,
+          }),
+          ContentTypeOptions: { Override: true },
+          FrameOptions: { FrameOption: 'DENY', Override: true },
+          ReferrerPolicy: {
+            ReferrerPolicy: 'strict-origin-when-cross-origin',
+            Override: true,
+          },
+          StrictTransportSecurity: {
+            AccessControlMaxAgeSec: 31536000,
+            IncludeSubdomains: true,
+            Override: true,
+          },
+        }),
+      }),
+    });
+
+    template.hasResourceProperties('AWS::CloudFront::Distribution', {
+      DistributionConfig: Match.objectLike({
+        DefaultCacheBehavior: Match.objectLike({
+          ResponseHeadersPolicyId: Match.anyValue(),
+        }),
+        CacheBehaviors: Match.arrayWith([
+          Match.objectLike({
+            PathPattern: '/api/products*',
+            ResponseHeadersPolicyId: Match.anyValue(),
+          }),
+          Match.objectLike({
+            PathPattern: '/api/basket*',
+            ResponseHeadersPolicyId: Match.anyValue(),
+          }),
+          Match.objectLike({
+            PathPattern: '/api/orders*',
+            ResponseHeadersPolicyId: Match.anyValue(),
+          }),
+        ]),
+      }),
+    });
+  });
 });
