@@ -6,7 +6,47 @@
     "size": "30ml",
     "price": 13,
     "categories": ["Suaves"],
-    "image": "/images/products/cha-branco-30ml.jpg"
+    "image": "/images/products/cha-branco-30ml.jpg",
+    "longDescription": "Chá Branco é um aroma suave e delicado que acolhe o ambiente sem pesar, trazendo leveza para qualquer cômodo da casa. Apresentado em frasco de vidro transparente com varetas de madeira (2 unidades no formato 30 ml e 3 unidades no formato 100 ml), o difusor dispersa a fragrância de forma natural e contínua. Ideal para quem busca uma experiência olfativa tranquila no dia a dia, proporcionando bem-estar e aconchego em diferentes momentos e espaços.",
+    "olfactoryNotes": ["Suave", "Delicado", "Leveza", "Acolhedor"],
+    "recommendedSpaces": ["Sala de estar", "Quarto", "Escritório", "Cozinha", "Banheiro"],
+    "occasions": [
+      "Momentos de relaxamento",
+      "Rotina diária",
+      "Ambientes de trabalho",
+      "Descanso noturno",
+      "Convívio familiar"
+    ],
+    "faqs": [
+      {
+        "question": "Como utilizo o difusor Chá Branco pela primeira vez?",
+        "answer": "Retire a proteção da embalagem, posicione o frasco sobre uma superfície plana e estável, e insira as varetas de madeira no interior do frasco. Aguarde que as varetas absorvam o líquido e comecem a liberar a fragrância suave no ambiente. Recomenda-se utilizar todas as varetas que acompanham o produto: 2 no frasco de 30 ml e 3 no frasco de 100 ml."
+      },
+      {
+        "question": "Quanto tempo dura o difusor Chá Branco?",
+        "answer": "Como estimativa aproximada, o frasco de 30 ml pode durar de 2 a 4 semanas, enquanto o de 100 ml pode durar de 1 a 3 meses. A duração real depende das condições do ambiente, como temperatura, ventilação, circulação de ar e frequência de inversão das varetas. Essas são referências genéricas não validadas e não representam uma garantia."
+      },
+      {
+        "question": "Posso intensificar a fragrância do Chá Branco?",
+        "answer": "Sim. Uma prática comum é inverter periodicamente as varetas para renovar a dispersão da fragrância. Recomenda-se realizar esse procedimento aproximadamente uma vez por semana, observando a intensidade desejada. Retire cuidadosamente as varetas e coloque as extremidades que estavam para fora dentro do líquido. Evite realizar esse procedimento próximo de tecidos ou móveis que possam ser danificados."
+      },
+      {
+        "question": "Onde devo posicionar o difusor Chá Branco?",
+        "answer": "Escolha uma superfície plana, firme e estável em um ambiente interno com circulação moderada de ar. Evite posicionar o produto sob luz solar direta, próximo de fontes de calor (como fogões e aquecedores) ou em correntes de ar muito intensas. Mantenha o frasco afastado de bordas e locais de passagem onde possa ser derrubado."
+      }
+    ],
+    "keywords": [
+      "difusor chá branco",
+      "aroma suave",
+      "fragrância delicada",
+      "difusor de ambiente",
+      "varetas de madeira",
+      "aconchego",
+      "leveza",
+      "aromatizador",
+      "volatille",
+      "aromas que acolhem"
+    ]
   },
   {
     "id": "cha-branco-100ml",
@@ -15,7 +55,47 @@
     "size": "100ml",
     "price": 30,
     "categories": ["Suaves"],
-    "image": "/images/products/cha-branco-100ml.jpg"
+    "image": "/images/products/cha-branco-100ml.jpg",
+    "longDescription": "Chá Branco é um aroma suave e delicado que acolhe o ambiente sem pesar, trazendo leveza para qualquer cômodo da casa. Apresentado em frasco de vidro transparente com varetas de madeira (2 unidades no formato 30 ml e 3 unidades no formato 100 ml), o difusor dispersa a fragrância de forma natural e contínua. Ideal para quem busca uma experiência olfativa tranquila no dia a dia, proporcionando bem-estar e aconchego em diferentes momentos e espaços.",
+    "olfactoryNotes": ["Suave", "Delicado", "Leveza", "Acolhedor"],
+    "recommendedSpaces": ["Sala de estar", "Quarto", "Escritório", "Cozinha", "Banheiro"],
+    "occasions": [
+      "Momentos de relaxamento",
+      "Rotina diária",
+      "Ambientes de trabalho",
+      "Descanso noturno",
+      "Convívio familiar"
+    ],
+    "faqs": [
+      {
+        "question": "Como utilizo o difusor Chá Branco pela primeira vez?",
+        "answer": "Retire a proteção da embalagem, posicione o frasco sobre uma superfície plana e estável, e insira as varetas de madeira no interior do frasco. Aguarde que as varetas absorvam o líquido e comecem a liberar a fragrância suave no ambiente. Recomenda-se utilizar todas as varetas que acompanham o produto: 2 no frasco de 30 ml e 3 no frasco de 100 ml."
+      },
+      {
+        "question": "Quanto tempo dura o difusor Chá Branco?",
+        "answer": "Como estimativa aproximada, o frasco de 30 ml pode durar de 2 a 4 semanas, enquanto o de 100 ml pode durar de 1 a 3 meses. A duração real depende das condições do ambiente, como temperatura, ventilação, circulação de ar e frequência de inversão das varetas. Essas são referências genéricas não validadas e não representam uma garantia."
+      },
+      {
+        "question": "Posso intensificar a fragrância do Chá Branco?",
+        "answer": "Sim. Uma prática comum é inverter periodicamente as varetas para renovar a dispersão da fragrância. Recomenda-se realizar esse procedimento aproximadamente uma vez por semana, observando a intensidade desejada. Retire cuidadosamente as varetas e coloque as extremidades que estavam para fora dentro do líquido. Evite realizar esse procedimento próximo de tecidos ou móveis que possam ser danificados."
+      },
+      {
+        "question": "Onde devo posicionar o difusor Chá Branco?",
+        "answer": "Escolha uma superfície plana, firme e estável em um ambiente interno com circulação moderada de ar. Evite posicionar o produto sob luz solar direta, próximo de fontes de calor (como fogões e aquecedores) ou em correntes de ar muito intensas. Mantenha o frasco afastado de bordas e locais de passagem onde possa ser derrubado."
+      }
+    ],
+    "keywords": [
+      "difusor chá branco",
+      "aroma suave",
+      "fragrância delicada",
+      "difusor de ambiente",
+      "varetas de madeira",
+      "aconchego",
+      "leveza",
+      "aromatizador",
+      "volatille",
+      "aromas que acolhem"
+    ]
   },
   {
     "id": "flor-de-laranjeira-30ml",
@@ -24,7 +104,47 @@
     "size": "30ml",
     "price": 13,
     "categories": ["Florais", "Cítricos"],
-    "image": "/images/products/flor-de-laranjeira-30ml.jpg"
+    "image": "/images/products/flor-de-laranjeira-30ml.jpg",
+    "longDescription": "Flor de Laranjeira é um difusor que combina delicadamente notas florais com um toque cítrico natural, trazendo frescor e leveza para qualquer ambiente da casa. Apresentado em frasco de vidro transparente com varetas de madeira (2 unidades no volume de 30 ml e 3 unidades no de 100 ml), este aroma é ideal para momentos tranquilos, do início ao fim do dia. A fragrância se dispersa gradualmente pelo ambiente, criando uma atmosfera acolhedora e serena.",
+    "olfactoryNotes": ["Floral", "Cítrico", "Fresco", "Delicado", "Natural"],
+    "recommendedSpaces": ["Sala de estar", "Quarto", "Escritório", "Banheiro", "Corredor"],
+    "occasions": [
+      "Momentos tranquilos do dia",
+      "Início da manhã",
+      "Fim do dia",
+      "Descanso e relaxamento",
+      "Convívio familiar"
+    ],
+    "faqs": [
+      {
+        "question": "Quantas varetas acompanham o difusor Flor de Laranjeira?",
+        "answer": "O frasco de 30 ml acompanha 2 varetas de madeira, enquanto o frasco de 100 ml acompanha 3 varetas. Recomenda-se utilizar todas as varetas que acompanham o produto para melhor dispersão da fragrância."
+      },
+      {
+        "question": "Por quanto tempo o difusor Flor de Laranjeira dura?",
+        "answer": "Como estimativa aproximada, o frasco de 30 ml pode durar de 2 a 4 semanas, enquanto o de 100 ml pode durar de 1 a 3 meses. A duração real depende das condições do ambiente, como temperatura, ventilação e frequência de inversão das varetas, e não representa uma garantia."
+      },
+      {
+        "question": "Como intensificar a fragrância do difusor?",
+        "answer": "Uma prática comum é inverter periodicamente as varetas para renovar a dispersão da fragrância. Recomenda-se realizar este procedimento aproximadamente uma vez por semana, observando a intensidade desejada. Retire cuidadosamente as varetas e coloque as extremidades que estavam para fora dentro do líquido, evitando respingos."
+      },
+      {
+        "question": "Onde devo posicionar o difusor Flor de Laranjeira?",
+        "answer": "Escolha uma superfície plana, firme e estável em um ambiente com circulação moderada de ar. Evite exposição direta à luz solar, fontes de calor intenso (como fogões e aquecedores) e correntes de ar muito fortes. Mantenha o frasco afastado de bordas e locais de passagem para evitar quedas."
+      }
+    ],
+    "keywords": [
+      "difusor floral",
+      "aroma cítrico",
+      "Flor de Laranjeira",
+      "difusor de ambiente",
+      "varetas de madeira",
+      "fragrância fresca",
+      "aroma delicado",
+      "difusor 30ml",
+      "difusor 100ml",
+      "aromas que acolhem"
+    ]
   },
   {
     "id": "flor-de-laranjeira-100ml",
@@ -33,7 +153,47 @@
     "size": "100ml",
     "price": 30,
     "categories": ["Florais", "Cítricos"],
-    "image": "/images/products/flor-de-laranjeira-100ml.jpg"
+    "image": "/images/products/flor-de-laranjeira-100ml.jpg",
+    "longDescription": "Flor de Laranjeira é um difusor que combina delicadamente notas florais com um toque cítrico natural, trazendo frescor e leveza para qualquer ambiente da casa. Apresentado em frasco de vidro transparente com varetas de madeira (2 unidades no volume de 30 ml e 3 unidades no de 100 ml), este aroma é ideal para momentos tranquilos, do início ao fim do dia. A fragrância se dispersa gradualmente pelo ambiente, criando uma atmosfera acolhedora e serena.",
+    "olfactoryNotes": ["Floral", "Cítrico", "Fresco", "Delicado", "Natural"],
+    "recommendedSpaces": ["Sala de estar", "Quarto", "Escritório", "Banheiro", "Corredor"],
+    "occasions": [
+      "Momentos tranquilos do dia",
+      "Início da manhã",
+      "Fim do dia",
+      "Descanso e relaxamento",
+      "Convívio familiar"
+    ],
+    "faqs": [
+      {
+        "question": "Quantas varetas acompanham o difusor Flor de Laranjeira?",
+        "answer": "O frasco de 30 ml acompanha 2 varetas de madeira, enquanto o frasco de 100 ml acompanha 3 varetas. Recomenda-se utilizar todas as varetas que acompanham o produto para melhor dispersão da fragrância."
+      },
+      {
+        "question": "Por quanto tempo o difusor Flor de Laranjeira dura?",
+        "answer": "Como estimativa aproximada, o frasco de 30 ml pode durar de 2 a 4 semanas, enquanto o de 100 ml pode durar de 1 a 3 meses. A duração real depende das condições do ambiente, como temperatura, ventilação e frequência de inversão das varetas, e não representa uma garantia."
+      },
+      {
+        "question": "Como intensificar a fragrância do difusor?",
+        "answer": "Uma prática comum é inverter periodicamente as varetas para renovar a dispersão da fragrância. Recomenda-se realizar este procedimento aproximadamente uma vez por semana, observando a intensidade desejada. Retire cuidadosamente as varetas e coloque as extremidades que estavam para fora dentro do líquido, evitando respingos."
+      },
+      {
+        "question": "Onde devo posicionar o difusor Flor de Laranjeira?",
+        "answer": "Escolha uma superfície plana, firme e estável em um ambiente com circulação moderada de ar. Evite exposição direta à luz solar, fontes de calor intenso (como fogões e aquecedores) e correntes de ar muito fortes. Mantenha o frasco afastado de bordas e locais de passagem para evitar quedas."
+      }
+    ],
+    "keywords": [
+      "difusor floral",
+      "aroma cítrico",
+      "Flor de Laranjeira",
+      "difusor de ambiente",
+      "varetas de madeira",
+      "fragrância fresca",
+      "aroma delicado",
+      "difusor 30ml",
+      "difusor 100ml",
+      "aromas que acolhem"
+    ]
   },
   {
     "id": "capim-limao-e-alecrim-30ml",
@@ -42,7 +202,53 @@
     "size": "30ml",
     "price": 13,
     "categories": ["Cítricos", "Herbais"],
-    "image": "/images/products/capim-limao-e-alecrim-30ml.jpg"
+    "image": "/images/products/capim-limao-e-alecrim-30ml.jpg",
+    "longDescription": "Capim-limão & Alecrim é uma combinação cítrica e herbal que desperta os sentidos com energia e frescor. Este difusor de ambiente apresenta um frasco de vidro transparente acompanhado de varetas de madeira que absorvem e dispersam a fragrância de forma natural e contínua. O frasco de 30 ml inclui 2 varetas, enquanto o de 100 ml acompanha 3 varetas. Ideal para ambientes de convívio e trabalho, traz leveza e vitalidade para qualquer espaço.",
+    "olfactoryNotes": ["Cítrico", "Herbal", "Energia", "Frescor", "Desperta os sentidos"],
+    "recommendedSpaces": [
+      "Sala de estar",
+      "Escritório",
+      "Cozinha",
+      "Área de trabalho",
+      "Ambientes de convívio"
+    ],
+    "occasions": [
+      "Início do dia para despertar a energia",
+      "Ambientes de trabalho e produtividade",
+      "Momentos de convívio social",
+      "Renovação de energia durante o dia",
+      "Espaços que necessitam de frescor e vitalidade"
+    ],
+    "faqs": [
+      {
+        "question": "Quantas varetas acompanham o difusor Capim-limão & Alecrim?",
+        "answer": "O frasco de 30 ml acompanha 2 varetas de madeira, enquanto o frasco de 100 ml acompanha 3 varetas. Recomenda-se utilizar todas as varetas que acompanham o produto para melhor dispersão da fragrância."
+      },
+      {
+        "question": "Quanto tempo dura o difusor Capim-limão & Alecrim?",
+        "answer": "Como estimativa aproximada, o frasco de 30 ml pode durar de 2 a 4 semanas, enquanto o de 100 ml pode durar de 1 a 3 meses. A duração real depende das condições do ambiente, como temperatura, ventilação e frequência de inversão das varetas, e não representa uma garantia."
+      },
+      {
+        "question": "Como intensificar a fragrância do difusor?",
+        "answer": "Uma prática comum é inverter periodicamente as varetas para renovar a dispersão da fragrância. Recomenda-se realizar esse procedimento aproximadamente uma vez por semana, observando a intensidade desejada. Retire cuidadosamente as varetas e coloque as extremidades que estavam para fora dentro do líquido. Evite realizar esse procedimento próximo de tecidos ou móveis que possam ser danificados."
+      },
+      {
+        "question": "Onde devo posicionar o difusor Capim-limão & Alecrim?",
+        "answer": "Prefira superfícies planas, firmes e estáveis em ambientes internos com circulação moderada de ar. Evite exposição direta à luz solar, fontes de calor intenso como fogões e aquecedores, e correntes de ar muito intensas. Mantenha o frasco afastado de bordas e locais de passagem onde possa ser derrubado."
+      }
+    ],
+    "keywords": [
+      "difusor capim-limão alecrim",
+      "aroma cítrico herbal",
+      "difusor de ambiente energia",
+      "varetas madeira frescor",
+      "aromatizador escritório",
+      "difusor trabalho produtividade",
+      "fragrância herbal cítrica",
+      "difusor vidro transparente",
+      "aroma desperta sentidos",
+      "difusor ambiente convívio"
+    ]
   },
   {
     "id": "capim-limao-e-alecrim-100ml",
@@ -51,7 +257,53 @@
     "size": "100ml",
     "price": 30,
     "categories": ["Cítricos", "Herbais"],
-    "image": "/images/products/capim-limao-e-alecrim-100ml.jpg"
+    "image": "/images/products/capim-limao-e-alecrim-100ml.jpg",
+    "longDescription": "Capim-limão & Alecrim é uma combinação cítrica e herbal que desperta os sentidos com energia e frescor. Este difusor de ambiente apresenta um frasco de vidro transparente acompanhado de varetas de madeira que absorvem e dispersam a fragrância de forma natural e contínua. O frasco de 30 ml inclui 2 varetas, enquanto o de 100 ml acompanha 3 varetas. Ideal para ambientes de convívio e trabalho, traz leveza e vitalidade para qualquer espaço.",
+    "olfactoryNotes": ["Cítrico", "Herbal", "Energia", "Frescor", "Desperta os sentidos"],
+    "recommendedSpaces": [
+      "Sala de estar",
+      "Escritório",
+      "Cozinha",
+      "Área de trabalho",
+      "Ambientes de convívio"
+    ],
+    "occasions": [
+      "Início do dia para despertar a energia",
+      "Ambientes de trabalho e produtividade",
+      "Momentos de convívio social",
+      "Renovação de energia durante o dia",
+      "Espaços que necessitam de frescor e vitalidade"
+    ],
+    "faqs": [
+      {
+        "question": "Quantas varetas acompanham o difusor Capim-limão & Alecrim?",
+        "answer": "O frasco de 30 ml acompanha 2 varetas de madeira, enquanto o frasco de 100 ml acompanha 3 varetas. Recomenda-se utilizar todas as varetas que acompanham o produto para melhor dispersão da fragrância."
+      },
+      {
+        "question": "Quanto tempo dura o difusor Capim-limão & Alecrim?",
+        "answer": "Como estimativa aproximada, o frasco de 30 ml pode durar de 2 a 4 semanas, enquanto o de 100 ml pode durar de 1 a 3 meses. A duração real depende das condições do ambiente, como temperatura, ventilação e frequência de inversão das varetas, e não representa uma garantia."
+      },
+      {
+        "question": "Como intensificar a fragrância do difusor?",
+        "answer": "Uma prática comum é inverter periodicamente as varetas para renovar a dispersão da fragrância. Recomenda-se realizar esse procedimento aproximadamente uma vez por semana, observando a intensidade desejada. Retire cuidadosamente as varetas e coloque as extremidades que estavam para fora dentro do líquido. Evite realizar esse procedimento próximo de tecidos ou móveis que possam ser danificados."
+      },
+      {
+        "question": "Onde devo posicionar o difusor Capim-limão & Alecrim?",
+        "answer": "Prefira superfícies planas, firmes e estáveis em ambientes internos com circulação moderada de ar. Evite exposição direta à luz solar, fontes de calor intenso como fogões e aquecedores, e correntes de ar muito intensas. Mantenha o frasco afastado de bordas e locais de passagem onde possa ser derrubado."
+      }
+    ],
+    "keywords": [
+      "difusor capim-limão alecrim",
+      "aroma cítrico herbal",
+      "difusor de ambiente energia",
+      "varetas madeira frescor",
+      "aromatizador escritório",
+      "difusor trabalho produtividade",
+      "fragrância herbal cítrica",
+      "difusor vidro transparente",
+      "aroma desperta sentidos",
+      "difusor ambiente convívio"
+    ]
   },
   {
     "id": "alecrim-e-lavanda-30ml",
@@ -60,7 +312,53 @@
     "size": "30ml",
     "price": 13,
     "categories": ["Herbais", "Florais"],
-    "image": "/images/products/alecrim-e-lavanda-30ml.jpg"
+    "image": "/images/products/alecrim-e-lavanda-30ml.jpg",
+    "longDescription": "Alecrim & Lavanda é um encontro harmonioso entre notas herbais e florais que traz calma e aconchego para seus momentos de relaxamento. Apresentado em um elegante frasco de vidro transparente, este difusor de ambiente acompanha varetas de madeira que absorvem delicadamente a essência aromática, dispersando a fragrância de forma contínua. Com 2 varetas no formato 30 ml e 3 varetas no formato 100 ml, o produto oferece uma experiência olfativa pensada para fechar o dia com leveza e bem-estar. Ideal para criar uma atmosfera tranquila em qualquer cômodo da casa.",
+    "olfactoryNotes": ["Herbal", "Floral", "Calmo", "Acolhedor", "Delicado"],
+    "recommendedSpaces": [
+      "Quarto",
+      "Sala de estar",
+      "Escritório",
+      "Banheiro",
+      "Espaço de meditação"
+    ],
+    "occasions": [
+      "Momentos de relaxamento",
+      "Descanso noturno",
+      "Leitura e contemplação",
+      "Yoga e práticas de bem-estar",
+      "Encerramento do dia"
+    ],
+    "faqs": [
+      {
+        "question": "Qual é o perfil olfativo de Alecrim & Lavanda?",
+        "answer": "Alecrim & Lavanda apresenta um perfil herbal e floral que transmite calma e aconchego. É uma fragrância delicada, ideal para momentos de relaxamento e descanso, especialmente para fechar o dia com leveza."
+      },
+      {
+        "question": "Quantas varetas acompanham cada tamanho?",
+        "answer": "O frasco de 30 ml acompanha 2 varetas de madeira, enquanto o frasco de 100 ml acompanha 3 varetas. Recomenda-se utilizar todas as varetas que acompanham o produto para melhor dispersão da fragrância."
+      },
+      {
+        "question": "Quanto tempo dura o difusor?",
+        "answer": "Como estimativa aproximada, o frasco de 30 ml pode durar de 2 a 4 semanas, enquanto o de 100 ml pode durar de 1 a 3 meses. A duração real depende das condições do ambiente, como temperatura, ventilação e frequência de inversão das varetas, e não representa uma garantia."
+      },
+      {
+        "question": "Como posso intensificar a fragrância?",
+        "answer": "Uma prática comum é inverter periodicamente as varetas para renovar a dispersão da fragrância. Recomenda-se fazer isso aproximadamente uma vez por semana, observando a intensidade desejada. Retire cuidadosamente as varetas e coloque as extremidades que estavam para fora dentro do líquido, evitando respingos em tecidos e móveis."
+      }
+    ],
+    "keywords": [
+      "difusor alecrim lavanda",
+      "aroma herbal floral",
+      "difusor relaxamento",
+      "fragrância calma",
+      "varetas madeira",
+      "aconchego ambiente",
+      "difusor descanso",
+      "essência aromática",
+      "bem-estar olfativo",
+      "aromas que acolhem"
+    ]
   },
   {
     "id": "alecrim-e-lavanda-100ml",
@@ -69,6 +367,52 @@
     "size": "100ml",
     "price": 30,
     "categories": ["Herbais", "Florais"],
-    "image": "/images/products/alecrim-e-lavanda-100ml.jpg"
+    "image": "/images/products/alecrim-e-lavanda-100ml.jpg",
+    "longDescription": "Alecrim & Lavanda é um encontro harmonioso entre notas herbais e florais que traz calma e aconchego para seus momentos de relaxamento. Apresentado em um elegante frasco de vidro transparente, este difusor de ambiente acompanha varetas de madeira que absorvem delicadamente a essência aromática, dispersando a fragrância de forma contínua. Com 2 varetas no formato 30 ml e 3 varetas no formato 100 ml, o produto oferece uma experiência olfativa pensada para fechar o dia com leveza e bem-estar. Ideal para criar uma atmosfera tranquila em qualquer cômodo da casa.",
+    "olfactoryNotes": ["Herbal", "Floral", "Calmo", "Acolhedor", "Delicado"],
+    "recommendedSpaces": [
+      "Quarto",
+      "Sala de estar",
+      "Escritório",
+      "Banheiro",
+      "Espaço de meditação"
+    ],
+    "occasions": [
+      "Momentos de relaxamento",
+      "Descanso noturno",
+      "Leitura e contemplação",
+      "Yoga e práticas de bem-estar",
+      "Encerramento do dia"
+    ],
+    "faqs": [
+      {
+        "question": "Qual é o perfil olfativo de Alecrim & Lavanda?",
+        "answer": "Alecrim & Lavanda apresenta um perfil herbal e floral que transmite calma e aconchego. É uma fragrância delicada, ideal para momentos de relaxamento e descanso, especialmente para fechar o dia com leveza."
+      },
+      {
+        "question": "Quantas varetas acompanham cada tamanho?",
+        "answer": "O frasco de 30 ml acompanha 2 varetas de madeira, enquanto o frasco de 100 ml acompanha 3 varetas. Recomenda-se utilizar todas as varetas que acompanham o produto para melhor dispersão da fragrância."
+      },
+      {
+        "question": "Quanto tempo dura o difusor?",
+        "answer": "Como estimativa aproximada, o frasco de 30 ml pode durar de 2 a 4 semanas, enquanto o de 100 ml pode durar de 1 a 3 meses. A duração real depende das condições do ambiente, como temperatura, ventilação e frequência de inversão das varetas, e não representa uma garantia."
+      },
+      {
+        "question": "Como posso intensificar a fragrância?",
+        "answer": "Uma prática comum é inverter periodicamente as varetas para renovar a dispersão da fragrância. Recomenda-se fazer isso aproximadamente uma vez por semana, observando a intensidade desejada. Retire cuidadosamente as varetas e coloque as extremidades que estavam para fora dentro do líquido, evitando respingos em tecidos e móveis."
+      }
+    ],
+    "keywords": [
+      "difusor alecrim lavanda",
+      "aroma herbal floral",
+      "difusor relaxamento",
+      "fragrância calma",
+      "varetas madeira",
+      "aconchego ambiente",
+      "difusor descanso",
+      "essência aromática",
+      "bem-estar olfativo",
+      "aromas que acolhem"
+    ]
   }
 ]

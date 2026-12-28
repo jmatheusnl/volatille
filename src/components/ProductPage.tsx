@@ -86,6 +86,8 @@ export function ProductPage({ products, status, onAddToCart }: ProductPageProps)
     )
   }
 
+  const reedCount = product.size === '100ml' ? '3 varetas de madeira' : '2 varetas de madeira'
+
   return (
     <section className="product-page" aria-labelledby="product-page-title">
       <div className="product-page__container">
@@ -153,6 +155,100 @@ export function ProductPage({ products, status, onAddToCart }: ProductPageProps)
             </div>
           </div>
         </article>
+
+        <div className="product-page__details">
+          <section className="product-page__section" aria-labelledby="about-scent-heading">
+            <h2 id="about-scent-heading" className="product-page__section-title">
+              Sobre o aroma
+            </h2>
+            <p className="product-page__long-description">{product.longDescription}</p>
+
+            <div className="product-page__attributes">
+              <div className="product-page__attribute-group">
+                <h3 className="product-page__attribute-label">Perfil olfativo</h3>
+                <ul className="product-page__chips">
+                  {product.olfactoryNotes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="product-page__attribute-group">
+                <h3 className="product-page__attribute-label">Ambientes indicados</h3>
+                <ul className="product-page__chips">
+                  {product.recommendedSpaces.map((space) => (
+                    <li key={space}>{space}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="product-page__attribute-group">
+                <h3 className="product-page__attribute-label">Ocasiões de uso</h3>
+                <ul className="product-page__chips">
+                  {product.occasions.map((occasion) => (
+                    <li key={occasion}>{occasion}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section className="product-page__section" aria-labelledby="specs-heading">
+            <h2 id="specs-heading" className="product-page__section-title">
+              Especificações e cuidados
+            </h2>
+            <dl className="product-page__specs">
+              <div className="product-page__spec-item">
+                <dt>Frasco</dt>
+                <dd>Vidro transparente ({product.size})</dd>
+              </div>
+              <div className="product-page__spec-item">
+                <dt>Varetas inclusas</dt>
+                <dd>{reedCount}</dd>
+              </div>
+              <div className="product-page__spec-item">
+                <dt>Composição</dt>
+                <dd>Essência aromática e base elaborada a partir de cereal e álcool</dd>
+              </div>
+              <div className="product-page__spec-item">
+                <dt>Cuidados básicos</dt>
+                <dd>
+                  Posicione sobre superfície plana e estável, longe de luz solar direta, fontes de
+                  calor ou chamas, e fora do alcance de crianças e animais domésticos.
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          {product.faqs.length > 0 && (
+            <section className="product-page__section" aria-labelledby="faq-heading">
+              <h2 id="faq-heading" className="product-page__section-title">
+                Perguntas frequentes
+              </h2>
+              <div className="product-page__faqs">
+                {product.faqs.map((faq) => (
+                  <details key={faq.question} className="product-page__faq-item">
+                    <summary className="product-page__faq-question">{faq.question}</summary>
+                    <p className="product-page__faq-answer">{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {product.keywords.length > 0 && (
+            <section className="product-page__section" aria-labelledby="keywords-heading">
+              <h2 id="keywords-heading" className="product-page__section-title">
+                Palavras-chave
+              </h2>
+              <ul className="product-page__keywords">
+                {product.keywords.map((keyword) => (
+                  <li key={keyword}>{keyword}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       </div>
     </section>
   )

@@ -1,11 +1,28 @@
 import { useEffect, useState } from 'react'
-import type { Product } from '../types/Product'
+import type { Product, ProductFaq } from '../types/Product'
 
 export type CatalogStatus = 'loading' | 'ready' | 'error'
 
 type UseProductsResult = {
   products: Product[]
   status: CatalogStatus
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string')
+}
+
+function isProductFaq(value: unknown): value is ProductFaq {
+  if (typeof value !== 'object' || value === null) {
+    return false
+  }
+
+  return (
+    'question' in value &&
+    typeof value.question === 'string' &&
+    'answer' in value &&
+    typeof value.answer === 'string'
+  )
 }
 
 function isProduct(value: unknown): value is Product {
@@ -25,9 +42,22 @@ function isProduct(value: unknown): value is Product {
     'price' in value &&
     typeof value.price === 'number' &&
     'categories' in value &&
-    Array.isArray(value.categories) &&
+    isStringArray(value.categories) &&
     'image' in value &&
-    typeof value.image === 'string'
+    typeof value.image === 'string' &&
+    'longDescription' in value &&
+    typeof value.longDescription === 'string' &&
+    'olfactoryNotes' in value &&
+    isStringArray(value.olfactoryNotes) &&
+    'recommendedSpaces' in value &&
+    isStringArray(value.recommendedSpaces) &&
+    'occasions' in value &&
+    isStringArray(value.occasions) &&
+    'faqs' in value &&
+    Array.isArray(value.faqs) &&
+    value.faqs.every(isProductFaq) &&
+    'keywords' in value &&
+    isStringArray(value.keywords)
   )
 }
 
