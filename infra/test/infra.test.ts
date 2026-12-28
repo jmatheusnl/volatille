@@ -193,4 +193,18 @@ describe('InfraStack', () => {
 
     expect(Object.keys(writeApiStages)).toHaveLength(2);
   });
+
+  test('cria alarme CloudWatch para a DLQ com notificação via SNS', () => {
+    template.resourceCountIs('AWS::SNS::Topic', 1);
+
+    template.hasResourceProperties('AWS::CloudWatch::Alarm', {
+      MetricName: 'ApproximateNumberOfMessagesVisible',
+      Namespace: 'AWS/SQS',
+      Threshold: 1,
+      EvaluationPeriods: 1,
+      ComparisonOperator: 'GreaterThanOrEqualToThreshold',
+      TreatMissingData: 'notBreaching',
+      AlarmActions: [Match.objectLike({ Ref: Match.stringLikeRegexp('OrderingDlqAlarmTopic') })],
+    });
+  });
 });
