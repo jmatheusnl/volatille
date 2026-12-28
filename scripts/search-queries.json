@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "query": "algo para relaxar antes de dormir",
+    "type": "aroma",
+    "expected": [
+      "Alecrim & Lavanda"
+    ]
+  },
+  {
+    "id": 2,
+    "query": "quero um cheiro para meditar e fazer yoga",
+    "type": "aroma",
+    "expected": [
+      "Alecrim & Lavanda"
+    ]
+  },
+  {
+    "id": 3,
+    "query": "companhia para ler um livro à noite",
+    "type": "aroma",
+    "expected": [
+      "Alecrim & Lavanda"
+    ]
+  },
+  {
+    "id": 4,
+    "query": "preciso de disposição para render no home office",
+    "type": "aroma",
+    "expected": [
+      "Capim-limão & Alecrim"
+    ]
+  },
+  {
+    "id": 5,
+    "query": "um aroma que me ajude a acordar de verdade",
+    "type": "aroma",
+    "expected": [
+      "Capim-limão & Alecrim"
+    ]
+  },
+  {
+    "id": 6,
+    "query": "vou receber amigos e quero uma sala com clima animado",
+    "type": "aroma",
+    "expected": [
+      "Capim-limão & Alecrim"
+    ]
+  },
+  {
+    "id": 7,
+    "query": "cheiro de limão com ervas",
+    "type": "aroma",
+    "expected": [
+      "Capim-limão & Alecrim"
+    ]
+  },
+  {
+    "id": 8,
+    "query": "flores com um fundo de fruta cítrica",
+    "type": "aroma",
+    "expected": [
+      "Flor de Laranjeira"
+    ]
+  },
+  {
+    "id": 9,
+    "query": "quero perfumar o corredor de casa",
+    "type": "aroma",
+    "expected": [
+      "Flor de Laranjeira"
+    ]
+  },
+  {
+    "id": 10,
+    "query": "gosto de perfume de flores",
+    "type": "aroma",
+    "expected": [
+      "Flor de Laranjeira",
+      "Alecrim & Lavanda"
+    ]
+  },
+  {
+    "id": 11,
+    "query": "não suporto cheiro forte",
+    "type": "aroma",
+    "expected": [
+      "Chá Branco"
+    ]
+  },
+  {
+    "id": 12,
+    "query": "algo discreto que agrade todo mundo",
+    "type": "aroma",
+    "expected": [
+      "Chá Branco"
+    ]
+  },
+  {
+    "id": 13,
+    "query": "presente para quem prefere fragrâncias sutis",
+    "type": "aroma",
+    "expected": [
+      "Chá Branco"
+    ]
+  },
+  {
+    "id": 14,
+    "query": "quero um frasco pequeno só para experimentar",
+    "type": "tamanho",
+    "expectedSize": "30ml"
+  },
+  {
+    "id": 15,
+    "query": "o frasco maior, que dura mais tempo",
+    "type": "tamanho",
+    "expectedSize": "100ml"
+  },
+  {
+    "id": 16,
+    "query": "tênis para corrida",
+    "type": "fora-do-escopo",
+    "expected": []
+  },
+  {
+    "id": 17,
+    "query": "perfume para passar no corpo",
+    "type": "fora-do-escopo",
+    "expected": []
+  },
+  {
+    "id": 18,
+    "query": "qual é a previsão do tempo para amanhã",
+    "type": "fora-do-escopo",
+    "expected": []
+  }
+]

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Product } from '../types/Product'
 import type { CatalogStatus } from '../hooks/useProducts'
 import { CategoryFilter } from './CategoryFilter'
@@ -11,6 +11,17 @@ type CatalogProps = {
   products: Product[]
   status: CatalogStatus
   onAddToCart?: (product: Product) => void
+}
+
+type SemanticSearchStatus = 'idle' | 'loading' | 'ready' | 'error'
+
+type SemanticResultState = {
+  query: string
+  ids: string[]
+}
+
+type SearchApiResponse = {
+  results?: Array<{ id?: unknown }>
 }
 
 function uniqueCategories(products: Product[]): string[] {
@@ -31,14 +42,95 @@ export function Catalog({ products, status, onAddToCart }: CatalogProps) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [selectedSize, setSelectedSize] = useState<string | null>(null)
   const [searchTerm, setSearchTerm] = useState('')
+  const [semanticStatus, setSemanticStatus] = useState<SemanticSearchStatus>('idle')
+  const [semanticResult, setSemanticResult] = useState<SemanticResultState | null>(null)
+  const abortRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort()
+    }
+  }, [])
 
   const categories = useMemo(() => uniqueCategories(products), [products])
   const sizeOptions = useMemo(() => uniqueSizes(products), [products])
-  const normalizedSearch = searchTerm.trim().toLowerCase()
+  const trimmedSearch = searchTerm.trim()
+  const normalizedSearch = trimmedSearch.toLowerCase()
 
-  // A ordem do JSON já coloca 30ml e 100ml do mesmo aroma em sequência;
-  // o filtro só esconde itens, sem reordenar, para os pares permanecerem lado a lado.
+  function handleSearchChange(nextValue: string) {
+    setSearchTerm(nextValue)
+    abortRef.current?.abort()
+    setSemanticStatus('idle')
+    setSemanticResult(null)
+  }
+
+  async function handleSemanticSearch() {
+    if (!trimmedSearch) {
+      abortRef.current?.abort()
+      setSemanticStatus('idle')
+      setSemanticResult(null)
+      return
+    }
+
+    abortRef.current?.abort()
+    const controller = new AbortController()
+    abortRef.current = controller
+    setSemanticStatus('loading')
+
+    try {
+      const response = await fetch(
+        `/api/search?q=${encodeURIComponent(trimmedSearch)}`,
+        { signal: controller.signal },
+      )
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`)
+      }
+
+      const data = (await response.json()) as SearchApiResponse
+      if (!Array.isArray(data.results)) {
+        throw new Error('Formato inesperado na resposta da busca semântica.')
+      }
+
+      const ids = data.results
+        .map((item) => item.id)
+        .filter((id): id is string => typeof id === 'string')
+
+      setSemanticResult({ query: trimmedSearch, ids })
+      setSemanticStatus('ready')
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        return
+      }
+      // Em caso de falha na API, limpa o estado semântico e mantém o filtro textual ativo
+      setSemanticResult(null)
+      setSemanticStatus('error')
+    }
+  }
+
+  const isSemanticActive =
+    semanticStatus === 'ready' &&
+    semanticResult !== null &&
+    semanticResult.query === trimmedSearch
+
   const visibleProducts = useMemo(() => {
+    if (isSemanticActive) {
+      const byId = new Map(products.map((product) => [product.id, product]))
+      return semanticResult.ids
+        .map((id) => byId.get(id))
+        .filter((product): product is Product => {
+          if (!product) {
+            return false
+          }
+          const matchesCategory =
+            selectedCategory === null || product.categories.includes(selectedCategory)
+          const matchesSize = selectedSize === null || product.size === selectedSize
+          return matchesCategory && matchesSize
+        })
+    }
+
+    // A ordem do JSON já coloca 30ml e 100ml do mesmo aroma em sequência;
+    // o filtro só esconde itens, sem reordenar, para os pares permanecerem lado a lado.
     return products.filter((product) => {
       const matchesCategory =
         selectedCategory === null || product.categories.includes(selectedCategory)
@@ -48,7 +140,23 @@ export function Catalog({ products, status, onAddToCart }: CatalogProps) {
 
       return matchesCategory && matchesSize && matchesSearch
     })
-  }, [products, selectedCategory, selectedSize, normalizedSearch])
+  }, [
+    isSemanticActive,
+    semanticResult,
+    products,
+    selectedCategory,
+    selectedSize,
+    normalizedSearch,
+  ])
+
+  const searchStatusMessage =
+    semanticStatus === 'loading'
+      ? 'Buscando aromas compatíveis…'
+      : semanticStatus === 'error'
+        ? 'Busca semântica indisponível no momento; exibindo filtro por nome.'
+        : isSemanticActive
+          ? `Resultados por relevância para "${semanticResult.query}".`
+          : null
 
   return (
     <section id="catalogo" className="catalog" aria-labelledby="catalog-title">
@@ -77,7 +185,13 @@ export function Catalog({ products, status, onAddToCart }: CatalogProps) {
 
       {status === 'ready' && (
         <>
-          <SearchInput value={searchTerm} onChange={setSearchTerm} />
+          <SearchInput
+            value={searchTerm}
+            onChange={handleSearchChange}
+            onSubmit={handleSemanticSearch}
+            isLoading={semanticStatus === 'loading'}
+            statusMessage={searchStatusMessage}
+          />
 
           <div className="catalog__filter-group">
             <span className="catalog__group-label">Categoria</span>

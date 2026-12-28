@@ -6,6 +6,7 @@ import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import { Construct } from 'constructs';
+import { AssistantService } from './assistant-service';
 import { BasketService } from './basket-service';
 import { OrderingService } from './ordering-service';
 import { loadCatalog, ProductService } from './product-service';
@@ -41,6 +42,9 @@ export class InfraStack extends cdk.Stack {
     });
     const ordering = new OrderingService(this, 'Ordering', {
       eventBus,
+      originVerifySecret: originVerifySecret.secretValue,
+    });
+    const assistant = new AssistantService(this, 'Assistant', {
       originVerifySecret: originVerifySecret.secretValue,
     });
 
@@ -99,6 +103,14 @@ export class InfraStack extends cdk.Stack {
 
     const orderingOrigin = new origins.HttpOrigin(
       `${ordering.httpApi.apiId}.execute-api.${this.region}.amazonaws.com`,
+      {
+        protocolPolicy: cloudfront.OriginProtocolPolicy.HTTPS_ONLY,
+        customHeaders: originVerifyHeaders,
+      },
+    );
+
+    const assistantOrigin = new origins.HttpOrigin(
+      `${assistant.httpApi.apiId}.execute-api.${this.region}.amazonaws.com`,
       {
         protocolPolicy: cloudfront.OriginProtocolPolicy.HTTPS_ONLY,
         customHeaders: originVerifyHeaders,
@@ -178,6 +190,14 @@ export class InfraStack extends cdk.Stack {
         },
         '/api/orders*': {
           origin: orderingOrigin,
+          viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+          allowedMethods: cloudfront.AllowedMethods.ALLOW_GET_HEAD,
+          cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
+          originRequestPolicy: cloudfront.OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
+          responseHeadersPolicy: securityHeadersPolicy,
+        },
+        '/api/search*': {
+          origin: assistantOrigin,
           viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
           allowedMethods: cloudfront.AllowedMethods.ALLOW_GET_HEAD,
           cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
