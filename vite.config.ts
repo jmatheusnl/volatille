@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
-import { generateProductPages } from './scripts/generate-product-pages.ts'
+import { generateCatalogFiles, generateProductPages } from './scripts/generate-product-pages.ts'
 
 function staticProductPagesPlugin(): Plugin {
   let outDir = 'dist'
@@ -15,6 +15,7 @@ function staticProductPagesPlugin(): Plugin {
     },
     closeBundle() {
       generateProductPages(rootDir, outDir)
+      generateCatalogFiles(rootDir, outDir)
     },
   }
 }

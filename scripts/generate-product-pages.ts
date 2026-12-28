@@ -228,3 +228,57 @@ export function generateProductPages(rootDir: string, outDir = 'dist'): void {
     writeFileSync(resolve(productDir, 'index.html'), productHtml, 'utf8')
   }
 }
+
+function buildSitemapXml(products: Product[], siteUrl: string): string {
+  const urls = [
+    `${siteUrl}/`,
+    `${siteUrl}/como-fiz`,
+    ...products.map((product) => `${siteUrl}/produto/${product.id}`),
+  ]
+
+  const entries = urls
+    .map((url) => `  <url>\n    <loc>${escapeHtml(url)}</loc>\n  </url>`)
+    .join('\n')
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`
+}
+
+function buildLlmsTxt(products: Product[], siteUrl: string): string {
+  const productLines = products.map((product) => {
+    const title = `Difusor ${product.scent} ${product.size}`
+    const url = `${siteUrl}/produto/${product.id}`
+    const categories = product.categories.join(', ')
+    return `- [${title}](${url}): ${formatPrice(product.price)} — Categorias: ${categories}. ${product.description}`
+  })
+
+  return `# Volatille
+
+> Loja demonstrativa de difusores de ambiente. Aromas que acolhem.
+
+Volatille é uma loja de difusores de ambiente com aromas suaves, florais, cítricos e herbais, disponíveis em frascos de vidro transparente nos tamanhos 30ml (2 varetas de madeira) e 100ml (3 varetas de madeira).
+
+## Páginas
+
+- [Vitrine e catálogo completo](${siteUrl}/): produtos, preços, descrições e filtro por categoria.
+- [Como eu fiz esse site](${siteUrl}/como-fiz): vídeo explicando a arquitetura, as decisões técnicas e o deploy do projeto.
+
+## Produtos
+
+${productLines.join('\n')}
+`
+}
+
+export function generateCatalogFiles(rootDir: string, outDir = 'dist'): void {
+  const catalogPath = resolve(rootDir, 'public', 'products.json')
+  const distDir = resolve(rootDir, outDir)
+  const siteUrl = getSiteUrl()
+
+  const products = JSON.parse(readFileSync(catalogPath, 'utf8')) as Product[]
+  if (!Array.isArray(products) || products.length === 0) {
+    throw new Error('public/products.json deve conter ao menos um produto para gerar sitemap.xml e llms.txt.')
+  }
+
+  mkdirSync(distDir, { recursive: true })
+  writeFileSync(resolve(distDir, 'sitemap.xml'), buildSitemapXml(products, siteUrl), 'utf8')
+  writeFileSync(resolve(distDir, 'llms.txt'), buildLlmsTxt(products, siteUrl), 'utf8')
+}
