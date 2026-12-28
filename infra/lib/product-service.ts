@@ -12,6 +12,11 @@ import * as cr from 'aws-cdk-lib/custom-resources';
 import { Construct } from 'constructs';
 import { applyHttpApiThrottling } from './http-api-throttle';
 
+type ProductFaq = {
+  question: string;
+  answer: string;
+};
+
 type CatalogProduct = {
   id: string;
   scent: string;
@@ -20,6 +25,12 @@ type CatalogProduct = {
   price: number;
   categories: string[];
   image: string;
+  longDescription: string;
+  olfactoryNotes: string[];
+  recommendedSpaces: string[];
+  occasions: string[];
+  faqs: ProductFaq[];
+  keywords: string[];
 };
 
 type ProductServiceProps = {
@@ -107,6 +118,19 @@ export class ProductService extends Construct {
           price: { N: String(product.price) },
           categories: { L: product.categories.map((name) => ({ S: name })) },
           image: { S: product.image },
+          longDescription: { S: product.longDescription },
+          olfactoryNotes: { L: product.olfactoryNotes.map((note) => ({ S: note })) },
+          recommendedSpaces: { L: product.recommendedSpaces.map((space) => ({ S: space })) },
+          occasions: { L: product.occasions.map((occasion) => ({ S: occasion })) },
+          faqs: {
+            L: product.faqs.map((faq) => ({
+              M: {
+                question: { S: faq.question },
+                answer: { S: faq.answer },
+              },
+            })),
+          },
+          keywords: { L: product.keywords.map((keyword) => ({ S: keyword })) },
           sortOrder: { N: String(index) },
         },
       },
@@ -150,6 +174,19 @@ function loadCatalog(): CatalogProduct[] {
   return data;
 }
 
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
+function isProductFaq(value: unknown): value is ProductFaq {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+
+  const faq = value as Record<string, unknown>;
+  return typeof faq.question === 'string' && typeof faq.answer === 'string';
+}
+
 function isCatalogProduct(value: unknown): value is CatalogProduct {
   if (typeof value !== 'object' || value === null) {
     return false;
@@ -162,8 +199,14 @@ function isCatalogProduct(value: unknown): value is CatalogProduct {
     typeof product.description === 'string' &&
     typeof product.size === 'string' &&
     typeof product.price === 'number' &&
-    Array.isArray(product.categories) &&
-    product.categories.every((name) => typeof name === 'string') &&
-    typeof product.image === 'string'
+    isStringArray(product.categories) &&
+    typeof product.image === 'string' &&
+    typeof product.longDescription === 'string' &&
+    isStringArray(product.olfactoryNotes) &&
+    isStringArray(product.recommendedSpaces) &&
+    isStringArray(product.occasions) &&
+    Array.isArray(product.faqs) &&
+    product.faqs.every(isProductFaq) &&
+    isStringArray(product.keywords)
   );
 }
