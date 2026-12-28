@@ -35,6 +35,7 @@ jest.mock('@aws-sdk/client-eventbridge', () => {
 import { handler } from '../lambda/basket/http';
 
 const VALID_BASKET_ID = '11111111-2222-3333-4444-555555555555';
+const ORIGIN_SECRET = 'test-origin-secret';
 
 function makeEvent(
   method: string,
@@ -42,9 +43,11 @@ function makeEvent(
     id?: string;
     body?: string | null;
     rawPath?: string;
+    headers?: Record<string, string | undefined>;
   } = {},
 ) {
   return {
+    headers: options.headers ?? { 'x-origin-verify': ORIGIN_SECRET },
     pathParameters: { id: options.id ?? VALID_BASKET_ID },
     body: options.body ?? null,
     rawPath: options.rawPath ?? `/api/basket/${options.id ?? VALID_BASKET_ID}`,
@@ -68,6 +71,23 @@ describe('Basket HTTP Lambda', () => {
     process.env.TABLE_NAME = 'basket-table';
     process.env.PRICE_LOOKUP_FUNCTION_NAME = 'price-lookup-fn';
     process.env.EVENT_BUS_NAME = 'volatille-bus';
+    process.env.ORIGIN_VERIFY_SECRET = ORIGIN_SECRET;
+  });
+
+  describe('proteção de origem (cabeçalho secreto)', () => {
+    test('recusa chamada sem cabeçalho x-origin-verify com 403', async () => {
+      const response = await handler(makeEvent('GET', { headers: {} }));
+      expect(response.statusCode).toBe(403);
+      expect(mockDynamoSend).not.toHaveBeenCalled();
+    });
+
+    test('recusa chamada com cabeçalho x-origin-verify inválido com 403', async () => {
+      const response = await handler(
+        makeEvent('GET', { headers: { 'x-origin-verify': 'segredo-errado' } }),
+      );
+      expect(response.statusCode).toBe(403);
+      expect(mockDynamoSend).not.toHaveBeenCalled();
+    });
   });
 
   describe('validação da sacola', () => {

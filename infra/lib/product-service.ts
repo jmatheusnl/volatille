@@ -10,6 +10,7 @@ import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as cr from 'aws-cdk-lib/custom-resources';
 import { Construct } from 'constructs';
+import { applyHttpApiThrottling } from './http-api-throttle';
 
 type CatalogProduct = {
   id: string;
@@ -21,11 +22,15 @@ type CatalogProduct = {
   image: string;
 };
 
+type ProductServiceProps = {
+  originVerifySecret: cdk.SecretValue;
+};
+
 export class ProductService extends Construct {
   readonly httpApi: apigwv2.HttpApi;
   readonly priceLookup: lambda.IFunction;
 
-  constructor(scope: Construct, id: string) {
+  constructor(scope: Construct, id: string, props: ProductServiceProps) {
     super(scope, id);
 
     const catalog = loadCatalog();
@@ -42,11 +47,13 @@ export class ProductService extends Construct {
     table.grantReadData(httpFn);
     table.grantReadData(priceFn);
     httpFn.addEnvironment('TABLE_NAME', table.tableName);
+    httpFn.addEnvironment('ORIGIN_VERIFY_SECRET', props.originVerifySecret.unsafeUnwrap());
     priceFn.addEnvironment('TABLE_NAME', table.tableName);
 
     this.priceLookup = priceFn;
 
     const httpApi = new apigwv2.HttpApi(this, 'HttpApi');
+    applyHttpApiThrottling(httpApi, 50, 100);
     const integration = new HttpLambdaIntegration('HttpIntegration', httpFn, {
       scopePermissionToRoute: false,
     });

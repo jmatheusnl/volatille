@@ -1,9 +1,11 @@
 import { DynamoDBClient, GetItemCommand } from '@aws-sdk/client-dynamodb';
 import type { AttributeValue } from '@aws-sdk/client-dynamodb';
+import { forbiddenOriginResponse, hasValidOriginHeader } from '../shared/origin-verify';
+import type { OriginHeadersEvent } from '../shared/origin-verify';
 
 const dynamo = new DynamoDBClient({});
 
-type HttpEvent = {
+type HttpEvent = OriginHeadersEvent & {
   pathParameters?: { id?: string };
 };
 
@@ -51,6 +53,10 @@ function toOrder(item: Record<string, AttributeValue>) {
 }
 
 export async function handler(event: HttpEvent) {
+  if (!hasValidOriginHeader(event)) {
+    return forbiddenOriginResponse();
+  }
+
   const id = event.pathParameters?.id;
   if (!id) {
     return json(400, { message: 'ID do pedido inválido' });

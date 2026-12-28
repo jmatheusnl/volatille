@@ -93,4 +93,118 @@ describe('InfraStack', () => {
 
     template.hasOutput('SiteUrl', {});
   });
+
+  test('protege acesso direto às APIs com Secrets Manager, custom header no CloudFront e env nas Lambdas HTTP', () => {
+    template.resourceCountIs('AWS::SecretsManager::Secret', 1);
+
+    template.hasResourceProperties('AWS::CloudFront::Distribution', {
+      DistributionConfig: Match.objectLike({
+        Origins: Match.arrayWith([
+          Match.objectLike({
+            OriginCustomHeaders: Match.arrayWith([
+              Match.objectLike({
+                HeaderName: 'x-origin-verify',
+              }),
+            ]),
+          }),
+        ]),
+      }),
+    });
+
+    const httpLambdasWithSecret = template.findResources('AWS::Lambda::Function', {
+      Properties: {
+        Environment: {
+          Variables: Match.objectLike({
+            ORIGIN_VERIFY_SECRET: Match.anyValue(),
+          }),
+        },
+      },
+    });
+
+    expect(Object.keys(httpLambdasWithSecret)).toHaveLength(3);
+  });
+
+  test('configura política de cabeçalhos de segurança no CloudFront com CSP para YouTube e Google Fonts', () => {
+    template.hasResourceProperties('AWS::CloudFront::ResponseHeadersPolicy', {
+      ResponseHeadersPolicyConfig: Match.objectLike({
+        SecurityHeadersConfig: Match.objectLike({
+          ContentSecurityPolicy: Match.objectLike({
+            ContentSecurityPolicy: Match.stringLikeRegexp(
+              'https://fonts\\.googleapis\\.com.*https://fonts\\.gstatic\\.com.*https://www\\.youtube\\.com',
+            ),
+            Override: true,
+          }),
+          ContentTypeOptions: { Override: true },
+          FrameOptions: { FrameOption: 'DENY', Override: true },
+          ReferrerPolicy: {
+            ReferrerPolicy: 'strict-origin-when-cross-origin',
+            Override: true,
+          },
+          StrictTransportSecurity: {
+            AccessControlMaxAgeSec: 31536000,
+            IncludeSubdomains: true,
+            Override: true,
+          },
+        }),
+      }),
+    });
+
+    template.hasResourceProperties('AWS::CloudFront::Distribution', {
+      DistributionConfig: Match.objectLike({
+        DefaultCacheBehavior: Match.objectLike({
+          ResponseHeadersPolicyId: Match.anyValue(),
+        }),
+        CacheBehaviors: Match.arrayWith([
+          Match.objectLike({
+            PathPattern: '/api/products*',
+            ResponseHeadersPolicyId: Match.anyValue(),
+          }),
+          Match.objectLike({
+            PathPattern: '/api/basket*',
+            ResponseHeadersPolicyId: Match.anyValue(),
+          }),
+          Match.objectLike({
+            PathPattern: '/api/orders*',
+            ResponseHeadersPolicyId: Match.anyValue(),
+          }),
+        ]),
+      }),
+    });
+  });
+
+  test('configura throttling no stage padrão das três HTTP APIs', () => {
+    template.hasResourceProperties('AWS::ApiGatewayV2::Stage', {
+      StageName: '$default',
+      DefaultRouteSettings: {
+        ThrottlingRateLimit: 50,
+        ThrottlingBurstLimit: 100,
+      },
+    });
+
+    const writeApiStages = template.findResources('AWS::ApiGatewayV2::Stage', {
+      Properties: {
+        StageName: '$default',
+        DefaultRouteSettings: {
+          ThrottlingRateLimit: 20,
+          ThrottlingBurstLimit: 40,
+        },
+      },
+    });
+
+    expect(Object.keys(writeApiStages)).toHaveLength(2);
+  });
+
+  test('cria alarme CloudWatch para a DLQ com notificação via SNS', () => {
+    template.resourceCountIs('AWS::SNS::Topic', 1);
+
+    template.hasResourceProperties('AWS::CloudWatch::Alarm', {
+      MetricName: 'ApproximateNumberOfMessagesVisible',
+      Namespace: 'AWS/SQS',
+      Threshold: 1,
+      EvaluationPeriods: 1,
+      ComparisonOperator: 'GreaterThanOrEqualToThreshold',
+      TreatMissingData: 'notBreaching',
+      AlarmActions: [Match.objectLike({ Ref: Match.stringLikeRegexp('OrderingDlqAlarmTopic') })],
+    });
+  });
 });
