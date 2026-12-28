@@ -1,17 +1,96 @@
-// import * as cdk from 'aws-cdk-lib/core';
-// import { Template } from 'aws-cdk-lib/assertions';
-// import * as Infra from '../lib/infra-stack';
+import * as cdk from 'aws-cdk-lib';
+import { Match, Template } from 'aws-cdk-lib/assertions';
+import { InfraStack } from '../lib/infra-stack';
 
-// example test. To run these tests, uncomment this file along with the
-// example resource in lib/infra-stack.ts
-test('SQS Queue Created', () => {
-//   const app = new cdk.App();
-//     // WHEN
-//   const stack = new Infra.InfraStack(app, 'MyTestStack');
-//     // THEN
-//   const template = Template.fromStack(stack);
+describe('InfraStack', () => {
+  const app = new cdk.App();
+  const stack = new InfraStack(app, 'TestInfraStack');
+  const template = Template.fromStack(stack);
 
-//   template.hasResourceProperties('AWS::SQS::Queue', {
-//     VisibilityTimeout: 300
-//   });
+  test('cria bucket do site privado com bloqueio de acesso público', () => {
+    template.hasResourceProperties('AWS::S3::Bucket', {
+      PublicAccessBlockConfiguration: {
+        BlockPublicAcls: true,
+        BlockPublicPolicy: true,
+        IgnorePublicAcls: true,
+        RestrictPublicBuckets: true,
+      },
+    });
+  });
+
+  test('cria tabelas DynamoDB para product, basket (com TTL) e ordering', () => {
+    template.resourceCountIs('AWS::DynamoDB::GlobalTable', 3);
+
+    template.hasResourceProperties('AWS::DynamoDB::GlobalTable', {
+      KeySchema: [{ AttributeName: 'id', KeyType: 'HASH' }],
+      TimeToLiveSpecification: {
+        AttributeName: 'expiresAt',
+        Enabled: true,
+      },
+    });
+
+    template.hasResourceProperties('AWS::DynamoDB::GlobalTable', {
+      KeySchema: [{ AttributeName: 'orderId', KeyType: 'HASH' }],
+    });
+  });
+
+  test('cria HTTP APIs para os três serviços', () => {
+    template.resourceCountIs('AWS::ApiGatewayV2::Api', 3);
+  });
+
+  test('configura EventBus, regra CheckoutRequested e fila SQS com DLQ', () => {
+    template.resourceCountIs('AWS::Events::EventBus', 1);
+
+    template.hasResourceProperties('AWS::Events::Rule', {
+      EventPattern: {
+        source: ['volatille.basket'],
+        'detail-type': ['CheckoutRequested'],
+      },
+    });
+
+    template.hasResourceProperties('AWS::SQS::Queue', {
+      VisibilityTimeout: 30,
+      RedrivePolicy: Match.objectLike({
+        maxReceiveCount: 3,
+      }),
+    });
+
+    template.hasResourceProperties('AWS::SQS::Queue', {
+      MessageRetentionPeriod: 1209600,
+    });
+  });
+
+  test('configura consumidor de pedidos com ReportBatchItemFailures e Lambdas Node 22 ARM64', () => {
+    template.hasResourceProperties('AWS::Lambda::EventSourceMapping', {
+      BatchSize: 10,
+      FunctionResponseTypes: ['ReportBatchItemFailures'],
+    });
+
+    const functions = template.findResources('AWS::Lambda::Function', {
+      Properties: {
+        Runtime: 'nodejs22.x',
+        Architectures: ['arm64'],
+      },
+    });
+
+    expect(Object.keys(functions).length).toBeGreaterThanOrEqual(5);
+  });
+
+  test('cria distribuição CloudFront com comportamentos para site e /api/*', () => {
+    template.hasResourceProperties('AWS::CloudFront::Distribution', {
+      DistributionConfig: Match.objectLike({
+        DefaultRootObject: 'index.html',
+        DefaultCacheBehavior: Match.objectLike({
+          ViewerProtocolPolicy: 'redirect-to-https',
+        }),
+        CacheBehaviors: Match.arrayWith([
+          Match.objectLike({ PathPattern: '/api/products*' }),
+          Match.objectLike({ PathPattern: '/api/basket*' }),
+          Match.objectLike({ PathPattern: '/api/orders*' }),
+        ]),
+      }),
+    });
+
+    template.hasOutput('SiteUrl', {});
+  });
 });
