@@ -2,6 +2,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Product } from '../src/types/Product.ts'
 
+const DEFAULT_SITE_URL = 'https://d3rcanwvhy5dbx.cloudfront.net'
+
+function getSiteUrl(): string {
+  const configured = process.env.SITE_URL?.trim() || DEFAULT_SITE_URL
+  return configured.replace(/\/+$/, '')
+}
+
 function escapeHtml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
@@ -99,21 +106,99 @@ function renderProductMarkup(product: Product, allProducts: Product[]): string {
   </main>`
 }
 
-function buildProductHtml(templateHtml: string, product: Product, allProducts: Product[]): string {
+function buildProductJsonLd(product: Product, siteUrl: string): string {
+  const productUrl = `${siteUrl}/produto/${product.id}`
+  const organizationId = `${siteUrl}/#organization`
+
+  const organization = {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: 'Volatille',
+    url: siteUrl,
+    logo: `${siteUrl}/images/logo.png`,
+    description:
+      'Volatille — aromas que acolhem. Difusores de ambiente em aromas suaves, florais, cítricos e herbais.',
+  }
+
+  const productSchema = {
+    '@type': 'Product',
+    '@id': `${productUrl}#product`,
+    name: `Difusor ${product.scent} ${product.size}`,
+    description: product.longDescription || product.description,
+    image: `${siteUrl}${product.image}`,
+    sku: product.id,
+    category: product.categories.join(', '),
+    size: product.size,
+    url: productUrl,
+    brand: {
+      '@type': 'Brand',
+      name: 'Volatille',
+    },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'BRL',
+      price: product.price.toFixed(2),
+      availability: 'https://schema.org/InStock',
+      url: productUrl,
+      seller: {
+        '@id': organizationId,
+      },
+    },
+  }
+
+  const graph: Record<string, unknown>[] = [organization, productSchema]
+
+  if (product.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: product.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    })
+  }
+
+  const payload = {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  }
+
+  return JSON.stringify(payload).replaceAll('<', '\\u003c')
+}
+
+function buildProductHtml(
+  templateHtml: string,
+  product: Product,
+  allProducts: Product[],
+  siteUrl: string,
+): string {
   const pageTitle = `Difusor ${product.scent} ${product.size} — Volatille`
-  const ogTags = [
+  const pageDescription = `Difusor ${product.scent} (${product.size}) — ${product.description} ${formatPrice(product.price)}.`
+  const productUrl = `${siteUrl}/produto/${product.id}`
+  const ogImage = `${siteUrl}${product.image}`
+
+  const headAdditions = [
+    `<link rel="canonical" href="${escapeHtml(productUrl)}" />`,
     `<meta property="og:type" content="product" />`,
+    `<meta property="og:url" content="${escapeHtml(productUrl)}" />`,
     `<meta property="og:title" content="${escapeHtml(pageTitle)}" />`,
-    `<meta property="og:description" content="${escapeHtml(product.description)}" />`,
-    `<meta property="og:image" content="${escapeHtml(product.image)}" />`,
+    `<meta property="og:description" content="${escapeHtml(pageDescription)}" />`,
+    `<meta property="og:image" content="${escapeHtml(ogImage)}" />`,
   ].join('\n    ')
+
+  const jsonLdScript = `<script type="application/ld+json">${buildProductJsonLd(product, siteUrl)}</script>`
 
   let html = templateHtml
     .replace(/<title>[^<]*<\/title>/i, () => `<title>${escapeHtml(pageTitle)}</title>`)
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-      () => `<meta name="description" content="${escapeHtml(product.description)}" />\n    ${ogTags}`,
+      () => `<meta name="description" content="${escapeHtml(pageDescription)}" />\n    ${headAdditions}`,
     )
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, () => jsonLdScript)
 
   html = html.replace(
     /<div id="root">\s*<\/div>/i,
@@ -127,6 +212,7 @@ export function generateProductPages(rootDir: string, outDir = 'dist'): void {
   const catalogPath = resolve(rootDir, 'public', 'products.json')
   const distDir = resolve(rootDir, outDir)
   const templatePath = resolve(distDir, 'index.html')
+  const siteUrl = getSiteUrl()
 
   const products = JSON.parse(readFileSync(catalogPath, 'utf8')) as Product[]
   if (!Array.isArray(products) || products.length === 0) {
@@ -138,7 +224,7 @@ export function generateProductPages(rootDir: string, outDir = 'dist'): void {
   for (const product of products) {
     const productDir = resolve(distDir, 'produto', product.id)
     mkdirSync(productDir, { recursive: true })
-    const productHtml = buildProductHtml(templateHtml, product, products)
+    const productHtml = buildProductHtml(templateHtml, product, products, siteUrl)
     writeFileSync(resolve(productDir, 'index.html'), productHtml, 'utf8')
   }
 }
