@@ -34,8 +34,8 @@ describe('InfraStack', () => {
     });
   });
 
-  test('cria HTTP APIs para os três serviços', () => {
-    template.resourceCountIs('AWS::ApiGatewayV2::Api', 3);
+  test('cria HTTP APIs para os quatro serviços', () => {
+    template.resourceCountIs('AWS::ApiGatewayV2::Api', 4);
   });
 
   test('configura EventBus, regra CheckoutRequested e fila SQS com DLQ', () => {
@@ -87,6 +87,7 @@ describe('InfraStack', () => {
           Match.objectLike({ PathPattern: '/api/products*' }),
           Match.objectLike({ PathPattern: '/api/basket*' }),
           Match.objectLike({ PathPattern: '/api/orders*' }),
+          Match.objectLike({ PathPattern: '/api/search*' }),
         ]),
       }),
     });
@@ -121,7 +122,7 @@ describe('InfraStack', () => {
       },
     });
 
-    expect(Object.keys(httpLambdasWithSecret)).toHaveLength(3);
+    expect(Object.keys(httpLambdasWithSecret)).toHaveLength(4);
   });
 
   test('configura política de cabeçalhos de segurança no CloudFront com CSP para YouTube e Google Fonts', () => {
@@ -167,12 +168,16 @@ describe('InfraStack', () => {
             PathPattern: '/api/orders*',
             ResponseHeadersPolicyId: Match.anyValue(),
           }),
+          Match.objectLike({
+            PathPattern: '/api/search*',
+            ResponseHeadersPolicyId: Match.anyValue(),
+          }),
         ]),
       }),
     });
   });
 
-  test('configura throttling no stage padrão das três HTTP APIs', () => {
+  test('configura throttling no stage padrão das quatro HTTP APIs', () => {
     template.hasResourceProperties('AWS::ApiGatewayV2::Stage', {
       StageName: '$default',
       DefaultRouteSettings: {
@@ -192,6 +197,14 @@ describe('InfraStack', () => {
     });
 
     expect(Object.keys(writeApiStages)).toHaveLength(2);
+
+    template.hasResourceProperties('AWS::ApiGatewayV2::Stage', {
+      StageName: '$default',
+      DefaultRouteSettings: {
+        ThrottlingRateLimit: 10,
+        ThrottlingBurstLimit: 20,
+      },
+    });
   });
 
   test('cria alarme CloudWatch para a DLQ com notificação via SNS', () => {
