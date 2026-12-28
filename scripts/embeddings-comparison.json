@@ -1,0 +1,1167 @@
+{
+  "generatedAt": "2026-12-28T22:30:30.626Z",
+  "region": "sa-east-1",
+  "productCount": 8,
+  "queryCount": 18,
+  "recommendedModel": {
+    "modelKey": "cohere",
+    "modelName": "Cohere Embed Multilingual v3",
+    "modelId": "cohere.embed-multilingual-v3"
+  },
+  "summaries": [
+    {
+      "modelKey": "cohere",
+      "modelName": "Cohere Embed Multilingual v3",
+      "modelId": "cohere.embed-multilingual-v3",
+      "dimensions": 1024,
+      "aromaHitsTop3": 13,
+      "aromaTotal": 13,
+      "sizeHitsTop3": 1,
+      "sizeTotal": 2,
+      "inScopeHitsTop1": 12,
+      "inScopeHitsTop3": 14,
+      "inScopeTotal": 15,
+      "avgLatencyMs": 295,
+      "minInScopeTop1Score": 0.4013114073041273,
+      "avgInScopeTop1Score": 0.5183661854607915,
+      "maxOutOfScopeTop1Score": 0.5441416807187273,
+      "queries": [
+        {
+          "id": 1,
+          "query": "algo para relaxar antes de dormir",
+          "type": "aroma",
+          "expected": "Alecrim & Lavanda",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.5003136347278188,
+          "latencyMs": 315,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.5003136347278188
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.4933554063629038
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.46936743923891705
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "query": "quero um cheiro para meditar e fazer yoga",
+          "type": "aroma",
+          "expected": "Alecrim & Lavanda",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.5805504499952117,
+          "latencyMs": 313,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.5805504499952117
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.5774977063191102
+            },
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.5295564186662939
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "query": "companhia para ler um livro à noite",
+          "type": "aroma",
+          "expected": "Alecrim & Lavanda",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.40513887523073383,
+          "latencyMs": 337,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.40513887523073383
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.3995562062951345
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.38764951748530074
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "query": "preciso de disposição para render no home office",
+          "type": "aroma",
+          "expected": "Capim-limão & Alecrim",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.4013114073041273,
+          "latencyMs": 236,
+          "top3": [
+            {
+              "id": "capim-limao-e-alecrim-100ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "100ml",
+              "score": 0.4013114073041273
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.40039870673243255
+            },
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.39890087842726824
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "query": "um aroma que me ajude a acordar de verdade",
+          "type": "aroma",
+          "expected": "Capim-limão & Alecrim",
+          "hitTop1": false,
+          "hitTop3": true,
+          "firstExpectedRank": 3,
+          "top1Score": 0.5741613264335245,
+          "latencyMs": 348,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.5741613264335245
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.5724427780826088
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.5549430502432066
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "query": "vou receber amigos e quero uma sala com clima animado",
+          "type": "aroma",
+          "expected": "Capim-limão & Alecrim",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.47978945665918205,
+          "latencyMs": 303,
+          "top3": [
+            {
+              "id": "capim-limao-e-alecrim-100ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "100ml",
+              "score": 0.47978945665918205
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.4796205250299251
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.4696270299272169
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "query": "cheiro de limão com ervas",
+          "type": "aroma",
+          "expected": "Capim-limão & Alecrim",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.5949380507435086,
+          "latencyMs": 287,
+          "top3": [
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.5949380507435086
+            },
+            {
+              "id": "capim-limao-e-alecrim-100ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "100ml",
+              "score": 0.5921402161524576
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.555176099361628
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "query": "flores com um fundo de fruta cítrica",
+          "type": "aroma",
+          "expected": "Flor de Laranjeira",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.4880617154128013,
+          "latencyMs": 314,
+          "top3": [
+            {
+              "id": "flor-de-laranjeira-100ml",
+              "scent": "Flor de Laranjeira",
+              "size": "100ml",
+              "score": 0.4880617154128013
+            },
+            {
+              "id": "flor-de-laranjeira-30ml",
+              "scent": "Flor de Laranjeira",
+              "size": "30ml",
+              "score": 0.4856603610203772
+            },
+            {
+              "id": "capim-limao-e-alecrim-100ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "100ml",
+              "score": 0.4596170479092927
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "query": "quero perfumar o corredor de casa",
+          "type": "aroma",
+          "expected": "Flor de Laranjeira",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.56676341562755,
+          "latencyMs": 315,
+          "top3": [
+            {
+              "id": "flor-de-laranjeira-30ml",
+              "scent": "Flor de Laranjeira",
+              "size": "30ml",
+              "score": 0.56676341562755
+            },
+            {
+              "id": "flor-de-laranjeira-100ml",
+              "scent": "Flor de Laranjeira",
+              "size": "100ml",
+              "score": 0.5667577846125171
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.5551388338903075
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "query": "gosto de perfume de flores",
+          "type": "aroma",
+          "expected": "Flor de Laranjeira | Alecrim & Lavanda",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.599550387724954,
+          "latencyMs": 335,
+          "top3": [
+            {
+              "id": "flor-de-laranjeira-100ml",
+              "scent": "Flor de Laranjeira",
+              "size": "100ml",
+              "score": 0.599550387724954
+            },
+            {
+              "id": "flor-de-laranjeira-30ml",
+              "scent": "Flor de Laranjeira",
+              "size": "30ml",
+              "score": 0.5955119032540518
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.5687331824810696
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "query": "não suporto cheiro forte",
+          "type": "aroma",
+          "expected": "Chá Branco",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.4830097904685174,
+          "latencyMs": 297,
+          "top3": [
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.4830097904685174
+            },
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.47752740021971835
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.46958232378509823
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "query": "algo discreto que agrade todo mundo",
+          "type": "aroma",
+          "expected": "Chá Branco",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.5110329734148417,
+          "latencyMs": 296,
+          "top3": [
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.5110329734148417
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.5071739213403065
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.46756016083140667
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "query": "presente para quem prefere fragrâncias sutis",
+          "type": "aroma",
+          "expected": "Chá Branco",
+          "hitTop1": false,
+          "hitTop3": true,
+          "firstExpectedRank": 3,
+          "top1Score": 0.5411670388389002,
+          "latencyMs": 305,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.5411670388389002
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.5370155887025925
+            },
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.5241285855771287
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "query": "quero um frasco pequeno só para experimentar",
+          "type": "tamanho",
+          "expected": "30ml",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.5379266910941594,
+          "latencyMs": 307,
+          "top3": [
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.5379266910941594
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.5335741383317975
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.5139088222714143
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "query": "o frasco maior, que dura mais tempo",
+          "type": "tamanho",
+          "expected": "100ml",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": 4,
+          "top1Score": 0.5117775682360421,
+          "latencyMs": 247,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.5117775682360421
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.5098088567358828
+            },
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.5087058272895618
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "query": "tênis para corrida",
+          "type": "fora-do-escopo",
+          "expected": "fora-do-escopo",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": null,
+          "top1Score": 0.31351109005209576,
+          "latencyMs": 223,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.31351109005209576
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.31150691325671087
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.31017843395137734
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "query": "perfume para passar no corpo",
+          "type": "fora-do-escopo",
+          "expected": "fora-do-escopo",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": null,
+          "top1Score": 0.5441416807187273,
+          "latencyMs": 293,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.5441416807187273
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.5417213519970588
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.5233080724872364
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "query": "qual é a previsão do tempo para amanhã",
+          "type": "fora-do-escopo",
+          "expected": "fora-do-escopo",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": null,
+          "top1Score": 0.3655716287363017,
+          "latencyMs": 237,
+          "top3": [
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.3655716287363017
+            },
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.36398793934851054
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.3559680305269961
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelKey": "titan",
+      "modelName": "Titan Text Embeddings V2",
+      "modelId": "amazon.titan-embed-text-v2:0",
+      "dimensions": 1024,
+      "aromaHitsTop3": 10,
+      "aromaTotal": 13,
+      "sizeHitsTop3": 2,
+      "sizeTotal": 2,
+      "inScopeHitsTop1": 8,
+      "inScopeHitsTop3": 12,
+      "inScopeTotal": 15,
+      "avgLatencyMs": 381,
+      "minInScopeTop1Score": 0.08613935175694072,
+      "avgInScopeTop1Score": 0.18497694536315681,
+      "maxOutOfScopeTop1Score": 0.23067011827480013,
+      "queries": [
+        {
+          "id": 1,
+          "query": "algo para relaxar antes de dormir",
+          "type": "aroma",
+          "expected": "Alecrim & Lavanda",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.23620415072400533,
+          "latencyMs": 346,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.23620415072400533
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.23428951692567565
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.10733229840453533
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "query": "quero um cheiro para meditar e fazer yoga",
+          "type": "aroma",
+          "expected": "Alecrim & Lavanda",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.09889931154242215,
+          "latencyMs": 395,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.09889931154242215
+            },
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.09770808434277695
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.0950200079041297
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "query": "companhia para ler um livro à noite",
+          "type": "aroma",
+          "expected": "Alecrim & Lavanda",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": 4,
+          "top1Score": 0.08613935175694072,
+          "latencyMs": 347,
+          "top3": [
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.08613935175694072
+            },
+            {
+              "id": "capim-limao-e-alecrim-100ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "100ml",
+              "score": 0.08594029938217995
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.08560114200695834
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "query": "preciso de disposição para render no home office",
+          "type": "aroma",
+          "expected": "Capim-limão & Alecrim",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.12415966009215254,
+          "latencyMs": 429,
+          "top3": [
+            {
+              "id": "capim-limao-e-alecrim-100ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "100ml",
+              "score": 0.12415966009215254
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.11644683808558118
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.08074756607663276
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "query": "um aroma que me ajude a acordar de verdade",
+          "type": "aroma",
+          "expected": "Capim-limão & Alecrim",
+          "hitTop1": false,
+          "hitTop3": true,
+          "firstExpectedRank": 3,
+          "top1Score": 0.2907914206956855,
+          "latencyMs": 318,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.2907914206956855
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.27589752709348503
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.23106354791010658
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "query": "vou receber amigos e quero uma sala com clima animado",
+          "type": "aroma",
+          "expected": "Capim-limão & Alecrim",
+          "hitTop1": false,
+          "hitTop3": true,
+          "firstExpectedRank": 2,
+          "top1Score": 0.15152178937637273,
+          "latencyMs": 412,
+          "top3": [
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.15152178937637273
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.14074795048147756
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.132888071194006
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "query": "cheiro de limão com ervas",
+          "type": "aroma",
+          "expected": "Capim-limão & Alecrim",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.2592809912502491,
+          "latencyMs": 377,
+          "top3": [
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.2592809912502491
+            },
+            {
+              "id": "capim-limao-e-alecrim-100ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "100ml",
+              "score": 0.2583817504828935
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.16795373627210683
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "query": "flores com um fundo de fruta cítrica",
+          "type": "aroma",
+          "expected": "Flor de Laranjeira",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.2810579475715092,
+          "latencyMs": 413,
+          "top3": [
+            {
+              "id": "flor-de-laranjeira-100ml",
+              "scent": "Flor de Laranjeira",
+              "size": "100ml",
+              "score": 0.2810579475715092
+            },
+            {
+              "id": "flor-de-laranjeira-30ml",
+              "scent": "Flor de Laranjeira",
+              "size": "30ml",
+              "score": 0.2758610155039207
+            },
+            {
+              "id": "capim-limao-e-alecrim-100ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "100ml",
+              "score": 0.22087667855935797
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "query": "quero perfumar o corredor de casa",
+          "type": "aroma",
+          "expected": "Flor de Laranjeira",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": 5,
+          "top1Score": 0.2507651740996295,
+          "latencyMs": 393,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.2507651740996295
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.2507545319573635
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.2391603498426264
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "query": "gosto de perfume de flores",
+          "type": "aroma",
+          "expected": "Flor de Laranjeira | Alecrim & Lavanda",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.25462760970187764,
+          "latencyMs": 379,
+          "top3": [
+            {
+              "id": "flor-de-laranjeira-30ml",
+              "scent": "Flor de Laranjeira",
+              "size": "30ml",
+              "score": 0.25462760970187764
+            },
+            {
+              "id": "flor-de-laranjeira-100ml",
+              "scent": "Flor de Laranjeira",
+              "size": "100ml",
+              "score": 0.2444396732672804
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.22249824855190103
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "query": "não suporto cheiro forte",
+          "type": "aroma",
+          "expected": "Chá Branco",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.10702302690191605,
+          "latencyMs": 325,
+          "top3": [
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.10702302690191605
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.08846060238983416
+            },
+            {
+              "id": "flor-de-laranjeira-30ml",
+              "scent": "Flor de Laranjeira",
+              "size": "30ml",
+              "score": 0.07591710571929437
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "query": "algo discreto que agrade todo mundo",
+          "type": "aroma",
+          "expected": "Chá Branco",
+          "hitTop1": false,
+          "hitTop3": true,
+          "firstExpectedRank": 3,
+          "top1Score": 0.15991468771426598,
+          "latencyMs": 330,
+          "top3": [
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.15991468771426598
+            },
+            {
+              "id": "capim-limao-e-alecrim-100ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "100ml",
+              "score": 0.15589935097530794
+            },
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.14173597889620587
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "query": "presente para quem prefere fragrâncias sutis",
+          "type": "aroma",
+          "expected": "Chá Branco",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": 5,
+          "top1Score": 0.2354193723856068,
+          "latencyMs": 341,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.2354193723856068
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.23141271582298092
+            },
+            {
+              "id": "flor-de-laranjeira-30ml",
+              "scent": "Flor de Laranjeira",
+              "size": "30ml",
+              "score": 0.2204598891738571
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "query": "quero um frasco pequeno só para experimentar",
+          "type": "tamanho",
+          "expected": "30ml",
+          "hitTop1": true,
+          "hitTop3": true,
+          "firstExpectedRank": 1,
+          "top1Score": 0.14912746322069614,
+          "latencyMs": 338,
+          "top3": [
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.14912746322069614
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.14447042441013935
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.09945863315702763
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "query": "o frasco maior, que dura mais tempo",
+          "type": "tamanho",
+          "expected": "100ml",
+          "hitTop1": false,
+          "hitTop3": true,
+          "firstExpectedRank": 2,
+          "top1Score": 0.08972222341402275,
+          "latencyMs": 399,
+          "top3": [
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.08972222341402275
+            },
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.08457874861686646
+            },
+            {
+              "id": "capim-limao-e-alecrim-30ml",
+              "scent": "Capim-limão & Alecrim",
+              "size": "30ml",
+              "score": 0.07098440462310865
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "query": "tênis para corrida",
+          "type": "fora-do-escopo",
+          "expected": "fora-do-escopo",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": null,
+          "top1Score": 0.12380845688508811,
+          "latencyMs": 583,
+          "top3": [
+            {
+              "id": "cha-branco-100ml",
+              "scent": "Chá Branco",
+              "size": "100ml",
+              "score": 0.12380845688508811
+            },
+            {
+              "id": "cha-branco-30ml",
+              "scent": "Chá Branco",
+              "size": "30ml",
+              "score": 0.11891623361055967
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.0749825331810078
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "query": "perfume para passar no corpo",
+          "type": "fora-do-escopo",
+          "expected": "fora-do-escopo",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": null,
+          "top1Score": 0.23067011827480013,
+          "latencyMs": 353,
+          "top3": [
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.23067011827480013
+            },
+            {
+              "id": "alecrim-e-lavanda-30ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "30ml",
+              "score": 0.2259331142161915
+            },
+            {
+              "id": "flor-de-laranjeira-100ml",
+              "scent": "Flor de Laranjeira",
+              "size": "100ml",
+              "score": 0.2255855086359407
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "query": "qual é a previsão do tempo para amanhã",
+          "type": "fora-do-escopo",
+          "expected": "fora-do-escopo",
+          "hitTop1": false,
+          "hitTop3": false,
+          "firstExpectedRank": null,
+          "top1Score": 0.10007311881589948,
+          "latencyMs": 385,
+          "top3": [
+            {
+              "id": "flor-de-laranjeira-100ml",
+              "scent": "Flor de Laranjeira",
+              "size": "100ml",
+              "score": 0.10007311881589948
+            },
+            {
+              "id": "flor-de-laranjeira-30ml",
+              "scent": "Flor de Laranjeira",
+              "size": "30ml",
+              "score": 0.09530339807560324
+            },
+            {
+              "id": "alecrim-e-lavanda-100ml",
+              "scent": "Alecrim & Lavanda",
+              "size": "100ml",
+              "score": 0.0841462321516729
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
