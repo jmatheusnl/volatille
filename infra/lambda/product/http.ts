@@ -1,9 +1,11 @@
 import { GetItemCommand, ScanCommand } from '@aws-sdk/client-dynamodb';
 import type { AttributeValue } from '@aws-sdk/client-dynamodb';
 import { dynamo, tableName } from './dynamo';
+import { forbiddenOriginResponse, hasValidOriginHeader } from '../shared/origin-verify';
+import type { OriginHeadersEvent } from '../shared/origin-verify';
 import { sortOrderOf, toProduct } from './to-product';
 
-type HttpEvent = {
+type HttpEvent = OriginHeadersEvent & {
   pathParameters?: { id?: string };
 };
 
@@ -16,6 +18,10 @@ function json(statusCode: number, body: unknown) {
 }
 
 export async function handler(event: HttpEvent) {
+  if (!hasValidOriginHeader(event)) {
+    return forbiddenOriginResponse();
+  }
+
   const id = event.pathParameters?.id;
 
   if (id) {

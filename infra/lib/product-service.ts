@@ -21,11 +21,15 @@ type CatalogProduct = {
   image: string;
 };
 
+type ProductServiceProps = {
+  originVerifySecret: cdk.SecretValue;
+};
+
 export class ProductService extends Construct {
   readonly httpApi: apigwv2.HttpApi;
   readonly priceLookup: lambda.IFunction;
 
-  constructor(scope: Construct, id: string) {
+  constructor(scope: Construct, id: string, props: ProductServiceProps) {
     super(scope, id);
 
     const catalog = loadCatalog();
@@ -42,6 +46,7 @@ export class ProductService extends Construct {
     table.grantReadData(httpFn);
     table.grantReadData(priceFn);
     httpFn.addEnvironment('TABLE_NAME', table.tableName);
+    httpFn.addEnvironment('ORIGIN_VERIFY_SECRET', props.originVerifySecret.unsafeUnwrap());
     priceFn.addEnvironment('TABLE_NAME', table.tableName);
 
     this.priceLookup = priceFn;

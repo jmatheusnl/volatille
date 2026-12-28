@@ -14,6 +14,7 @@ import { Construct } from 'constructs';
 
 type OrderingServiceProps = {
   eventBus: events.IEventBus;
+  originVerifySecret: cdk.SecretValue;
 };
 
 export class OrderingService extends Construct {
@@ -58,6 +59,7 @@ export class OrderingService extends Construct {
     table.grantReadData(httpFn);
     consumerFn.addEnvironment('TABLE_NAME', table.tableName);
     httpFn.addEnvironment('TABLE_NAME', table.tableName);
+    httpFn.addEnvironment('ORIGIN_VERIFY_SECRET', props.originVerifySecret.unsafeUnwrap());
 
     consumerFn.addEventSource(
       new SqsEventSource(queue, {

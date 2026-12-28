@@ -12,6 +12,7 @@ import { Construct } from 'constructs';
 type BasketServiceProps = {
   priceLookup: lambda.IFunction;
   eventBus: events.IEventBus;
+  originVerifySecret: cdk.SecretValue;
 };
 
 export class BasketService extends Construct {
@@ -49,6 +50,7 @@ export class BasketService extends Construct {
     httpFn.addEnvironment('TABLE_NAME', table.tableName);
     httpFn.addEnvironment('PRICE_LOOKUP_FUNCTION_NAME', props.priceLookup.functionName);
     httpFn.addEnvironment('EVENT_BUS_NAME', props.eventBus.eventBusName);
+    httpFn.addEnvironment('ORIGIN_VERIFY_SECRET', props.originVerifySecret.unsafeUnwrap());
 
     const httpApi = new apigwv2.HttpApi(this, 'HttpApi');
     const integration = new HttpLambdaIntegration('HttpIntegration', httpFn, {

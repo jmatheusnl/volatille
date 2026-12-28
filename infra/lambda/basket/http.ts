@@ -8,6 +8,8 @@ import {
 import type { AttributeValue } from '@aws-sdk/client-dynamodb';
 import { EventBridgeClient, PutEventsCommand } from '@aws-sdk/client-eventbridge';
 import { InvokeCommand, LambdaClient } from '@aws-sdk/client-lambda';
+import { forbiddenOriginResponse, hasValidOriginHeader } from '../shared/origin-verify';
+import type { OriginHeadersEvent } from '../shared/origin-verify';
 
 const dynamo = new DynamoDBClient({});
 const lambda = new LambdaClient({});
@@ -27,7 +29,7 @@ type CatalogProductSummary = {
   size: string;
 };
 
-type HttpEvent = {
+type HttpEvent = OriginHeadersEvent & {
   routeKey?: string;
   rawPath?: string;
   pathParameters?: { id?: string };
@@ -308,6 +310,10 @@ async function handleCheckout(tableName: string, id: string) {
 }
 
 export async function handler(event: HttpEvent) {
+  if (!hasValidOriginHeader(event)) {
+    return forbiddenOriginResponse();
+  }
+
   const id = event.pathParameters?.id;
   if (!id || !UUID_RE.test(id)) {
     return json(400, { message: 'ID da sacola inválido' });

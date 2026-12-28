@@ -93,4 +93,34 @@ describe('InfraStack', () => {
 
     template.hasOutput('SiteUrl', {});
   });
+
+  test('protege acesso direto às APIs com Secrets Manager, custom header no CloudFront e env nas Lambdas HTTP', () => {
+    template.resourceCountIs('AWS::SecretsManager::Secret', 1);
+
+    template.hasResourceProperties('AWS::CloudFront::Distribution', {
+      DistributionConfig: Match.objectLike({
+        Origins: Match.arrayWith([
+          Match.objectLike({
+            OriginCustomHeaders: Match.arrayWith([
+              Match.objectLike({
+                HeaderName: 'x-origin-verify',
+              }),
+            ]),
+          }),
+        ]),
+      }),
+    });
+
+    const httpLambdasWithSecret = template.findResources('AWS::Lambda::Function', {
+      Properties: {
+        Environment: {
+          Variables: Match.objectLike({
+            ORIGIN_VERIFY_SECRET: Match.anyValue(),
+          }),
+        },
+      },
+    });
+
+    expect(Object.keys(httpLambdasWithSecret)).toHaveLength(3);
+  });
 });

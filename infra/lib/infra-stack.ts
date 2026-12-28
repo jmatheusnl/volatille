@@ -4,6 +4,7 @@ import * as origins from 'aws-cdk-lib/aws-cloudfront-origins';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
+import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import { Construct } from 'constructs';
 import { BasketService } from './basket-service';
 import { OrderingService } from './ordering-service';
@@ -22,13 +23,25 @@ export class InfraStack extends cdk.Stack {
 
     const eventBus = new events.EventBus(this, 'EventBus');
 
-    const product = new ProductService(this, 'Product');
+    const originVerifySecret = new secretsmanager.Secret(this, 'OriginVerifySecret', {
+      generateSecretString: {
+        passwordLength: 32,
+        excludePunctuation: true,
+      },
+      removalPolicy: cdk.RemovalPolicy.DESTROY,
+    });
+
+    const product = new ProductService(this, 'Product', {
+      originVerifySecret: originVerifySecret.secretValue,
+    });
     const basket = new BasketService(this, 'Basket', {
       priceLookup: product.priceLookup,
       eventBus,
+      originVerifySecret: originVerifySecret.secretValue,
     });
     const ordering = new OrderingService(this, 'Ordering', {
       eventBus,
+      originVerifySecret: originVerifySecret.secretValue,
     });
 
     // Faz /como-fiz abrir o index.html ao atualizar a página
@@ -43,10 +56,15 @@ export class InfraStack extends cdk.Stack {
       `),
     });
 
+    const originVerifyHeaders = {
+      'x-origin-verify': originVerifySecret.secretValue.unsafeUnwrap(),
+    };
+
     const apiOrigin = new origins.HttpOrigin(
       `${product.httpApi.apiId}.execute-api.${this.region}.amazonaws.com`,
       {
         protocolPolicy: cloudfront.OriginProtocolPolicy.HTTPS_ONLY,
+        customHeaders: originVerifyHeaders,
       },
     );
 
@@ -54,6 +72,7 @@ export class InfraStack extends cdk.Stack {
       `${basket.httpApi.apiId}.execute-api.${this.region}.amazonaws.com`,
       {
         protocolPolicy: cloudfront.OriginProtocolPolicy.HTTPS_ONLY,
+        customHeaders: originVerifyHeaders,
       },
     );
 
@@ -61,6 +80,7 @@ export class InfraStack extends cdk.Stack {
       `${ordering.httpApi.apiId}.execute-api.${this.region}.amazonaws.com`,
       {
         protocolPolicy: cloudfront.OriginProtocolPolicy.HTTPS_ONLY,
+        customHeaders: originVerifyHeaders,
       },
     );
 
