@@ -46,6 +46,7 @@ const DEFAULT_CHAT_MODEL_ID = 'global.anthropic.claude-haiku-4-5-20251001-v1:0';
 const DEFAULT_MIN_SIMILARITY = 0.3;
 const DEFAULT_TOP_K = 4;
 const DEFAULT_MAX_TOKENS = 700;
+const CATALOG_OVERVIEW_ID = 'products-1-visao-geral-do-catalogo';
 
 const SYSTEM_PROMPT = `Você é o assistente da Volatille, loja de difusores de ambiente.
 Responda em português, em até 4 frases, usando somente o conteúdo de <contexto>.
@@ -156,6 +157,13 @@ function retrieveContext(queryEmbedding: number[]) {
     .filter((entry) => entry.score >= minSimilarity)
     .sort((a, b) => b.score - a.score)
     .slice(0, topK);
+
+  // A visão geral (aromas, tamanhos e preços) vai sempre no contexto, para o modelo
+  // não concluir que o catálogo tem só os produtos recuperados.
+  const overview = knowledgeChunks.find((chunk) => chunk.id === CATALOG_OVERVIEW_ID);
+  if (overview && !matched.some(({ chunk }) => chunk.id === overview.id)) {
+    matched.push({ chunk: overview, score: 0 });
+  }
 
   const productsMap = new Map<string, RecommendedProduct>();
   for (const { chunk } of matched) {
