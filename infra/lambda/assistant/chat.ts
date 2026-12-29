@@ -184,6 +184,26 @@ function retrieveContext(queryEmbedding: number[]) {
   };
 }
 
+// Só mostra links de produtos que a resposta realmente cita.
+function filterCitedProducts(
+  reply: string,
+  products: RecommendedProduct[],
+): RecommendedProduct[] {
+  if (/^não (tenho essa informação|posso)/i.test(reply)) {
+    return [];
+  }
+
+  const text = reply.toLowerCase();
+  const sizes =
+    text.match(/\b(30|100)\s?ml\b/g)?.map((size) => size.replace(/\s/, '')) ?? [];
+
+  return products.filter(({ id, title }) => {
+    const scent = title.replace(/^Difusor | \(.*\)$/g, '').toLowerCase();
+    const size = id.endsWith('-100ml') ? '100ml' : '30ml';
+    return text.includes(scent) && (sizes.length === 0 || sizes.includes(size));
+  });
+}
+
 export async function handler(event: ChatEvent) {
   if (!hasValidOriginHeader(event)) {
     return forbiddenOriginResponse();
@@ -268,7 +288,7 @@ export async function handler(event: ChatEvent) {
 
     return json(200, {
       reply,
-      products,
+      products: filterCitedProducts(reply, products),
       modelId,
     });
   } catch (error) {
