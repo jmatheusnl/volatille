@@ -136,6 +136,35 @@ describe('Assistant Chat Lambda (POST /api/chat)', () => {
     ).toContain('<contexto>');
   });
 
+  test('omite links de produtos quando a resposta recusa ou não cita o produto', async () => {
+    const productChunk = knowledgeBaseData.chunks.find(
+      (chunk) => chunk.id === 'product-alecrim-e-lavanda-100ml',
+    );
+    expect(productChunk).toBeDefined();
+
+    mockBedrockSend
+      .mockResolvedValueOnce(makeEmbeddingResponse(productChunk!.embedding))
+      .mockResolvedValueOnce({
+        output: {
+          message: {
+            content: [{ text: 'Não tenho essa informação no momento.' }],
+          },
+        },
+      });
+
+    const response = await chatHandler({
+      headers: { 'x-origin-verify': ORIGIN_SECRET },
+      body: JSON.stringify({ message: 'Qual a previsão do tempo?' }),
+    });
+
+    expect(response.statusCode).toBe(200);
+    const parsed = JSON.parse(response.body) as {
+      reply: string;
+      products: Array<{ id: string }>;
+    };
+    expect(parsed.products).toEqual([]);
+  });
+
   test('retorna 502 quando o Bedrock falha ou retorna resposta vazia', async () => {
     const productChunk = knowledgeBaseData.chunks[0];
     mockBedrockSend
