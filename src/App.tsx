@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { CartFab } from './components/CartFab'
 import { CartModal } from './components/CartModal'
 import { Catalog } from './components/Catalog'
+import { ChatWidget } from './components/ChatWidget'
 import { ComoFiz } from './components/ComoFiz'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -64,6 +65,7 @@ function AppContent() {
             onClose={() => setIsCartOpen(false)}
             cart={cart}
           />
+          <ChatWidget />
         </>
       )}
       <Footer />
