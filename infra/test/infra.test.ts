@@ -88,6 +88,7 @@ describe('InfraStack', () => {
           Match.objectLike({ PathPattern: '/api/basket*' }),
           Match.objectLike({ PathPattern: '/api/orders*' }),
           Match.objectLike({ PathPattern: '/api/search*' }),
+          Match.objectLike({ PathPattern: '/api/chat*' }),
         ]),
       }),
     });
@@ -122,7 +123,7 @@ describe('InfraStack', () => {
       },
     });
 
-    expect(Object.keys(httpLambdasWithSecret)).toHaveLength(4);
+    expect(Object.keys(httpLambdasWithSecret)).toHaveLength(5);
   });
 
   test('configura política de cabeçalhos de segurança no CloudFront com CSP para YouTube e Google Fonts', () => {
@@ -172,8 +173,28 @@ describe('InfraStack', () => {
             PathPattern: '/api/search*',
             ResponseHeadersPolicyId: Match.anyValue(),
           }),
+          Match.objectLike({
+            PathPattern: '/api/chat*',
+            ResponseHeadersPolicyId: Match.anyValue(),
+          }),
         ]),
       }),
+    });
+  });
+
+  test('configura ChatFn com timeout de 30 s, maxTokens 700 e rota POST /api/chat', () => {
+    template.hasResourceProperties('AWS::Lambda::Function', {
+      Timeout: 30,
+      Environment: {
+        Variables: Match.objectLike({
+          CHAT_MODEL_ID: 'global.anthropic.claude-haiku-4-5-20251001-v1:0',
+          MAX_TOKENS: '700',
+        }),
+      },
+    });
+
+    template.hasResourceProperties('AWS::ApiGatewayV2::Route', {
+      RouteKey: 'POST /api/chat',
     });
   });
 
