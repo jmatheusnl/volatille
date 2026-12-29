@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "enrich": "tsx scripts/enrich.ts",
     "embeddings": "tsx scripts/generate-embeddings.ts",
-    "kb:embeddings": "tsx scripts/generate-knowledge-base.ts"
+    "kb:embeddings": "tsx scripts/generate-knowledge-base.ts",
+    "chat:compare": "tsx scripts/compare-chat-models.ts"
   },
   "dependencies": {
     "react": "^19.2.8",
